@@ -71,3 +71,6 @@
 @container (max-width: 620px) {
   .configurator-heading { flex-direction: column; align-items: flex-start; gap: var(--space-3); }
 }
+
+/* Cart thumbnails are too small for the "Image unavailable" sentence: show a plain empty frame (the text stays for screen readers). */
+.order-row .image-fallback { font-size: 0; }

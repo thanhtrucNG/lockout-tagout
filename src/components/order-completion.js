@@ -91,8 +91,10 @@ export function createOrderCompletion(checkout) {
 
   // Payment rows: radio · square app-style icon (assets/pay/) · name.
   const METHODS = [
-    // Only ZaloPay Gateway is offered (2026-12-04); card, PayPal and bank transfer removed from the page.
+    // ZaloPay Gateway and PayPal (PayPal added back on this page; card and bank transfer stay off).
+    // PayPal cannot charge VND, so order-draft.js methodOffered() shows it on the USD (English) page only.
     { value: 'zalopay', label: 'ZaloPay Gateway', logo: 'zalopay.png' },
+    { value: 'paypal', label: 'PayPal', logo: 'paypal.png' },
   ];
   function choices(title, options, onSelect) {
     const group = element('fieldset', 'payment-choice-group payment-methods');

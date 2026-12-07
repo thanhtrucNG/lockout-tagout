@@ -25,7 +25,7 @@ export function createOrderRow(product, item, cart, announce, onRemove) {
     if (stored) quantity.setValue(stored.quantity);
   });
   const subtotal = element('strong', 'order-line-subtotal');
-  const remove = element('button', 'order-remove', t('Remove'));
+  const remove = element('button', 'order-remove', '×'); // X icon, as on calibration gas (order-summary.css); the aria-label below names the action
   remove.type = 'button';
   remove.setAttribute('aria-label', `${t('Remove')}: ${[name, productSpec(product), t(product.edition)].filter(Boolean).join(' · ')}`);
   remove.addEventListener('click', () => {
