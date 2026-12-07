@@ -13,7 +13,7 @@ h1, h2, h3 { color: var(--navy-dark); line-height: 1.2; }
 /* No orphan words: headings balance their lines, paragraphs avoid a lone last word (template §5.4). */
 h1, h2, h3, legend, .hero-title-second { text-wrap: balance; }
 p { text-wrap: pretty; }
-h1, h2 { font-family: var(--font-display); }
+h1, h2 { font-family: var(--font-display); font-weight: 600; text-transform: uppercase; letter-spacing: .01em; } /* Oswald capitals, brand guideline */
 [hidden] { display: none !important; }
 :focus-visible { outline: 3px solid #2871b7; outline-offset: 4px; }
 .container { width: min(var(--container-width), calc(100% - var(--page-gutter) * 2)); margin-inline: auto; }

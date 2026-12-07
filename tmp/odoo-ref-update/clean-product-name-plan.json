@@ -1,0 +1,1042 @@
+{
+  "input": "C:\\Users\\Latitude 5410\\Downloads\\LOTO\\LOTO_and_devices_23.7.4_full_catalog_website_descriptions.xlsx",
+  "output": "C:\\Users\\Latitude 5410\\Downloads\\LOTO\\LOTO_and_devices_23.7.4_full_catalog_clean_product_names.xlsx",
+  "updates": [
+    {
+      "row": 115,
+      "internalRef": "HANDYMAN.GS-EHASP - 01",
+      "sourceCode": "",
+      "oldName": "Handyman HANDYMAN.GS-EHASP - 01] De-Electric Lockout Hasp - Flexible - 01 (ECONOMY)\n \n",
+      "newName": "Handyman De-Electric Lockout Hasp - Flexible - 01 (ECONOMY)"
+    },
+    {
+      "row": 425,
+      "internalRef": "HANDYMAN.BRADY.105718",
+      "sourceCode": "105718",
+      "oldName": "Handyman 1 in. dia. Jaws 1 (105718)",
+      "newName": "Handyman 1 in. dia. Jaws 1"
+    },
+    {
+      "row": 426,
+      "internalRef": "HANDYMAN.BRADY.105719",
+      "sourceCode": "105719",
+      "oldName": "Handyman 1.5 in. dia. Jaws 1 (105719)",
+      "newName": "Handyman 1.5 in. dia. Jaws 1"
+    },
+    {
+      "row": 428,
+      "internalRef": "HANDYMAN.BRADY.133161",
+      "sourceCode": "133161",
+      "oldName": "Handyman 1 in. dia. Jaws 1 (133161)",
+      "newName": "Handyman 1 in. dia. Jaws 1"
+    },
+    {
+      "row": 430,
+      "internalRef": "HANDYMAN.BRADY.133162",
+      "sourceCode": "133162",
+      "oldName": "Handyman 1.5 in. dia. Jaws 1 (133162)",
+      "newName": "Handyman 1.5 in. dia. Jaws 1"
+    },
+    {
+      "row": 432,
+      "internalRef": "HANDYMAN.BRADY.T218",
+      "sourceCode": "T218",
+      "oldName": "Handyman 1 in. dia. Jaws 1 (T218)",
+      "newName": "Handyman 1 in. dia. Jaws 1"
+    },
+    {
+      "row": 433,
+      "internalRef": "HANDYMAN.BRADY.T220",
+      "sourceCode": "T220",
+      "oldName": "Handyman 1.5 in. dia. Jaws 1 (T220)",
+      "newName": "Handyman 1.5 in. dia. Jaws 1"
+    },
+    {
+      "row": 434,
+      "internalRef": "HANDYMAN.BRADY.105720",
+      "sourceCode": "105720",
+      "oldName": "Handyman 1 in. dia. Jaws 1 (105720)",
+      "newName": "Handyman 1 in. dia. Jaws 1"
+    },
+    {
+      "row": 435,
+      "internalRef": "HANDYMAN.BRADY.105721",
+      "sourceCode": "105721",
+      "oldName": "Handyman 1.5 in. dia. Jaws 1 (105721)",
+      "newName": "Handyman 1.5 in. dia. Jaws 1"
+    },
+    {
+      "row": 440,
+      "internalRef": "HANDYMAN.BRADY.39480",
+      "sourceCode": "39480",
+      "oldName": "Handyman Red 5 (39480)",
+      "newName": "Handyman Red 5"
+    },
+    {
+      "row": 441,
+      "internalRef": "HANDYMAN.BRADY.39481",
+      "sourceCode": "39481",
+      "oldName": "Handyman Red 5 (39481)",
+      "newName": "Handyman Red 5"
+    },
+    {
+      "row": 442,
+      "internalRef": "HANDYMAN.BRADY.65960",
+      "sourceCode": "65960",
+      "oldName": "Handyman Red 5 (65960)",
+      "newName": "Handyman Red 5"
+    },
+    {
+      "row": 443,
+      "internalRef": "HANDYMAN.BRADY.65961",
+      "sourceCode": "65961",
+      "oldName": "Handyman Silver 5 (65961)",
+      "newName": "Handyman Silver 5"
+    },
+    {
+      "row": 444,
+      "internalRef": "HANDYMAN.BRADY.65962",
+      "sourceCode": "65962",
+      "oldName": "Handyman Blue 5 (65962)",
+      "newName": "Handyman Blue 5"
+    },
+    {
+      "row": 445,
+      "internalRef": "HANDYMAN.BRADY.65963",
+      "sourceCode": "65963",
+      "oldName": "Handyman Green 5 (65963)",
+      "newName": "Handyman Green 5"
+    },
+    {
+      "row": 446,
+      "internalRef": "HANDYMAN.BRADY.65964",
+      "sourceCode": "65964",
+      "oldName": "Handyman Gold 5 (65964)",
+      "newName": "Handyman Gold 5"
+    },
+    {
+      "row": 447,
+      "internalRef": "HANDYMAN.BRADY.65967",
+      "sourceCode": "65967",
+      "oldName": "Handyman Combo* 5 (65967)",
+      "newName": "Handyman Combo* 5"
+    },
+    {
+      "row": 448,
+      "internalRef": "HANDYMAN.BRADY.65970",
+      "sourceCode": "65970",
+      "oldName": "Handyman Red 5 (65970)",
+      "newName": "Handyman Red 5"
+    },
+    {
+      "row": 449,
+      "internalRef": "HANDYMAN.BRADY.65971",
+      "sourceCode": "65971",
+      "oldName": "Handyman Silver 5 (65971)",
+      "newName": "Handyman Silver 5"
+    },
+    {
+      "row": 450,
+      "internalRef": "HANDYMAN.BRADY.65972",
+      "sourceCode": "65972",
+      "oldName": "Handyman Blue 5 (65972)",
+      "newName": "Handyman Blue 5"
+    },
+    {
+      "row": 451,
+      "internalRef": "HANDYMAN.BRADY.65973",
+      "sourceCode": "65973",
+      "oldName": "Handyman Green 5 (65973)",
+      "newName": "Handyman Green 5"
+    },
+    {
+      "row": 452,
+      "internalRef": "HANDYMAN.BRADY.65974",
+      "sourceCode": "65974",
+      "oldName": "Handyman Gold 5 (65974)",
+      "newName": "Handyman Gold 5"
+    },
+    {
+      "row": 453,
+      "internalRef": "HANDYMAN.BRADY.65975",
+      "sourceCode": "65975",
+      "oldName": "Handyman Combo* 5 (65975)",
+      "newName": "Handyman Combo* 5"
+    },
+    {
+      "row": 474,
+      "internalRef": "HANDYMAN.BRADY.105942",
+      "sourceCode": "105942",
+      "oldName": "Handyman Ready Access Padlock Station (105942)",
+      "newName": "Handyman Ready Access Padlock Station"
+    },
+    {
+      "row": 475,
+      "internalRef": "HANDYMAN.BRADY.105932",
+      "sourceCode": "105932",
+      "oldName": "Handyman Ready Access Padlock Station (105932)",
+      "newName": "Handyman Ready Access Padlock Station"
+    },
+    {
+      "row": 592,
+      "internalRef": "HANDYMAN.BRADY.49303",
+      "sourceCode": "49303",
+      "oldName": "Handyman Butterfly Valve Lockout (49303)",
+      "newName": "Handyman Butterfly Valve Lockout"
+    },
+    {
+      "row": 619,
+      "internalRef": "HANDYMAN.BRADY.65329",
+      "sourceCode": "65329",
+      "oldName": "Handyman Oversized Breaker Lockout 1 (65329)",
+      "newName": "Handyman Oversized Breaker Lockout 1"
+    },
+    {
+      "row": 620,
+      "internalRef": "HANDYMAN.BRADY.65321",
+      "sourceCode": "65321",
+      "oldName": "Handyman Oversized Breaker Lockout 6 (65321)",
+      "newName": "Handyman Oversized Breaker Lockout 6"
+    },
+    {
+      "row": 625,
+      "internalRef": "HANDYMAN.BRADY.177594",
+      "sourceCode": "177594",
+      "oldName": "Handyman Extra Cleats For 120 / 277V Lockout 6 (177594)",
+      "newName": "Handyman Extra Cleats For 120 / 277V Lockout 6"
+    },
+    {
+      "row": 645,
+      "internalRef": "HANDYMAN.BRADY.77594",
+      "sourceCode": "77594",
+      "oldName": "Handyman Extra Cleats for 120 / 277V Lockout 6 (77594)",
+      "newName": "Handyman Extra Cleats for 120 / 277V Lockout 6"
+    },
+    {
+      "row": 646,
+      "internalRef": "HANDYMAN.BRADY.148692",
+      "sourceCode": "148692",
+      "oldName": "Handyman Oversized Breaker Lockout 1 (148692)",
+      "newName": "Handyman Oversized Breaker Lockout 1"
+    },
+    {
+      "row": 647,
+      "internalRef": "HANDYMAN.BRADY.148691",
+      "sourceCode": "148691",
+      "oldName": "Handyman Oversized Breaker Lockout 6 (148691)",
+      "newName": "Handyman Oversized Breaker Lockout 6"
+    },
+    {
+      "row": 677,
+      "internalRef": "HANDYMAN.BRADY.150587",
+      "sourceCode": "150587",
+      "oldName": "Handyman Pendant Control Safety Cover (150587)",
+      "newName": "Handyman Pendant Control Safety Cover"
+    },
+    {
+      "row": 678,
+      "internalRef": "HANDYMAN.BRADY.151252",
+      "sourceCode": "151252",
+      "oldName": "Handyman Pendant Control Safety Cover (151252)",
+      "newName": "Handyman Pendant Control Safety Cover"
+    },
+    {
+      "row": 748,
+      "internalRef": "HANDYMAN.BRADY.150502",
+      "sourceCode": "150502",
+      "oldName": "Handyman 5.75 in x 3 in 250/roll (150502)",
+      "newName": "Handyman 5.75 in x 3 in 250/roll"
+    },
+    {
+      "row": 749,
+      "internalRef": "HANDYMAN.BRADY.150501",
+      "sourceCode": "150501",
+      "oldName": "Handyman 5.75 in x 3 in 100/roll (150501)",
+      "newName": "Handyman 5.75 in x 3 in 100/roll"
+    },
+    {
+      "row": 750,
+      "internalRef": "HANDYMAN.BRADY.150504",
+      "sourceCode": "150504",
+      "oldName": "Handyman 5.75 in x 3 in 250/roll (150504)",
+      "newName": "Handyman 5.75 in x 3 in 250/roll"
+    },
+    {
+      "row": 751,
+      "internalRef": "HANDYMAN.BRADY.150503",
+      "sourceCode": "150503",
+      "oldName": "Handyman 5.75 in x 3 in 100/roll (150503)",
+      "newName": "Handyman 5.75 in x 3 in 100/roll"
+    },
+    {
+      "row": 754,
+      "internalRef": "HANDYMAN.BRADY.121514",
+      "sourceCode": "121514",
+      "oldName": "Handyman 5.75 in. x 3 in. B-851 25/pk (121514)",
+      "newName": "Handyman 5.75 in. x 3 in. 25/pk"
+    },
+    {
+      "row": 755,
+      "internalRef": "HANDYMAN.BRADY.98219",
+      "sourceCode": "98219",
+      "oldName": "Handyman 5.75 in. x 3 in. B-837 25/pk (98219)",
+      "newName": "Handyman 5.75 in. x 3 in. 25/pk"
+    },
+    {
+      "row": 756,
+      "internalRef": "HANDYMAN.BRADY.121515",
+      "sourceCode": "121515",
+      "oldName": "Handyman 5.75 in. x 3 in. B-837 25/pk (121515)",
+      "newName": "Handyman 5.75 in. x 3 in. 25/pk"
+    },
+    {
+      "row": 757,
+      "internalRef": "HANDYMAN.BRADY.121516",
+      "sourceCode": "121516",
+      "oldName": "Handyman 5.75 in. x 3 in. B-851 25/pk (121516)",
+      "newName": "Handyman 5.75 in. x 3 in. 25/pk"
+    },
+    {
+      "row": 758,
+      "internalRef": "HANDYMAN.BRADY.121517",
+      "sourceCode": "121517",
+      "oldName": "Handyman 5.75 in. x 3 in. B-853 25/pk (121517)",
+      "newName": "Handyman 5.75 in. x 3 in. 25/pk"
+    },
+    {
+      "row": 759,
+      "internalRef": "HANDYMAN.BRADY.121518",
+      "sourceCode": "121518",
+      "oldName": "Handyman 5.75 in. x 3 in. B-837 25/pk (121518)",
+      "newName": "Handyman 5.75 in. x 3 in. 25/pk"
+    },
+    {
+      "row": 760,
+      "internalRef": "HANDYMAN.BRADY.121519",
+      "sourceCode": "121519",
+      "oldName": "Handyman 5.75 in. x 3 in. B-851 25/pk (121519)",
+      "newName": "Handyman 5.75 in. x 3 in. 25/pk"
+    },
+    {
+      "row": 761,
+      "internalRef": "HANDYMAN.BRADY.121520",
+      "sourceCode": "121520",
+      "oldName": "Handyman 5.75 in. x 3 in. B-853 25/pk (121520)",
+      "newName": "Handyman 5.75 in. x 3 in. 25/pk"
+    },
+    {
+      "row": 769,
+      "internalRef": "HANDYMAN.BRADY.PLLT2",
+      "sourceCode": "PLLT2",
+      "oldName": "Handyman Locked Out B-851 polyester 7.5 in. x 4 in. 25",
+      "newName": "Handyman Locked Out polyester 7.5 in. x 4 in. 25"
+    },
+    {
+      "row": 770,
+      "internalRef": "HANDYMAN.BRADY.CLT2",
+      "sourceCode": "CLT2",
+      "oldName": "Handyman Locked Out B-853 cardstock 7.5 in. x 4 in. 25",
+      "newName": "Handyman Locked Out cardstock 7.5 in. x 4 in. 25"
+    },
+    {
+      "row": 771,
+      "internalRef": "HANDYMAN.BRADY.PLLT4",
+      "sourceCode": "PLLT4",
+      "oldName": "Handyman Do Not Operate B-851 polyester 7.5 in. x 4 in. 25",
+      "newName": "Handyman Do Not Operate polyester 7.5 in. x 4 in. 25"
+    },
+    {
+      "row": 772,
+      "internalRef": "HANDYMAN.BRADY.CLT4",
+      "sourceCode": "CLT4",
+      "oldName": "Handyman Do Not Operate B-853 cardstock 7.5 in. x 4 in. 25",
+      "newName": "Handyman Do Not Operate cardstock 7.5 in. x 4 in. 25"
+    },
+    {
+      "row": 856,
+      "internalRef": "HANDYMAN.BRADY.65505",
+      "sourceCode": "65505",
+      "oldName": "Handyman Heavy-Duty Polyester tag 5.75x3 in., front design group 1 (ref 65505), reverse legend Side B, 25/pk",
+      "newName": "Handyman Heavy-Duty Polyester tag 5.75x3 in., front design group 1, reverse legend Side B, 25/pk"
+    },
+    {
+      "row": 857,
+      "internalRef": "HANDYMAN.BRADY.65523",
+      "sourceCode": "65523",
+      "oldName": "Handyman Heavy-Duty Polyester tag 5.75x3 in., front design group 1 (ref 65505), reverse legend Side F, 25/pk",
+      "newName": "Handyman Heavy-Duty Polyester tag 5.75x3 in., front design group 1, reverse legend Side F, 25/pk"
+    },
+    {
+      "row": 858,
+      "internalRef": "HANDYMAN.BRADY.133496",
+      "sourceCode": "133496",
+      "oldName": "Handyman Heavy-Duty Polyester tag 5.75x3 in., front design group 1 (ref 65505), reverse legend Side G, 25/pk",
+      "newName": "Handyman Heavy-Duty Polyester tag 5.75x3 in., front design group 1, reverse legend Side G, 25/pk"
+    },
+    {
+      "row": 859,
+      "internalRef": "HANDYMAN.BRADY.133497",
+      "sourceCode": "133497",
+      "oldName": "Handyman Economy Polyester tag 5.75x3 in., front design group 1 (ref 65505), reverse legend Side B, 25/pk",
+      "newName": "Handyman Economy Polyester tag 5.75x3 in., front design group 1, reverse legend Side B, 25/pk"
+    },
+    {
+      "row": 860,
+      "internalRef": "HANDYMAN.BRADY.133498",
+      "sourceCode": "133498",
+      "oldName": "Handyman Economy Polyester tag 5.75x3 in., front design group 1 (ref 65505), reverse legend Side F, 25/pk",
+      "newName": "Handyman Economy Polyester tag 5.75x3 in., front design group 1, reverse legend Side F, 25/pk"
+    },
+    {
+      "row": 861,
+      "internalRef": "HANDYMAN.BRADY.133499",
+      "sourceCode": "133499",
+      "oldName": "Handyman Economy Polyester tag 5.75x3 in., front design group 1 (ref 65505), reverse legend Side G, 25/pk",
+      "newName": "Handyman Economy Polyester tag 5.75x3 in., front design group 1, reverse legend Side G, 25/pk"
+    },
+    {
+      "row": 862,
+      "internalRef": "HANDYMAN.BRADY.65445",
+      "sourceCode": "65445",
+      "oldName": "Handyman Cardstock tag 5.75x3 in., front design group 1 (ref 65505), reverse legend Side B, 25/pk",
+      "newName": "Handyman Cardstock tag 5.75x3 in., front design group 1, reverse legend Side B, 25/pk"
+    },
+    {
+      "row": 863,
+      "internalRef": "HANDYMAN.BRADY.65446",
+      "sourceCode": "65446",
+      "oldName": "Handyman Cardstock tag 5.75x3 in., front design group 1 (ref 65505), reverse legend Side F, 25/pk",
+      "newName": "Handyman Cardstock tag 5.75x3 in., front design group 1, reverse legend Side F, 25/pk"
+    },
+    {
+      "row": 864,
+      "internalRef": "HANDYMAN.BRADY.133544",
+      "sourceCode": "133544",
+      "oldName": "Handyman Cardstock tag 5.75x3 in., front design group 1 (ref 65505), reverse legend Side G, 25/pk",
+      "newName": "Handyman Cardstock tag 5.75x3 in., front design group 1, reverse legend Side G, 25/pk"
+    },
+    {
+      "row": 865,
+      "internalRef": "HANDYMAN.BRADY.65515",
+      "sourceCode": "65515",
+      "oldName": "Handyman Heavy-Duty Polyester tag 5.75x3 in., front design group 2 (ref 65515), reverse legend Side B, 25/pk",
+      "newName": "Handyman Heavy-Duty Polyester tag 5.75x3 in., front design group 2, reverse legend Side B, 25/pk"
+    },
+    {
+      "row": 866,
+      "internalRef": "HANDYMAN.BRADY.65524",
+      "sourceCode": "65524",
+      "oldName": "Handyman Heavy-Duty Polyester tag 5.75x3 in., front design group 2 (ref 65515), reverse legend Side F, 25/pk",
+      "newName": "Handyman Heavy-Duty Polyester tag 5.75x3 in., front design group 2, reverse legend Side F, 25/pk"
+    },
+    {
+      "row": 867,
+      "internalRef": "HANDYMAN.BRADY.133489",
+      "sourceCode": "133489",
+      "oldName": "Handyman Heavy-Duty Polyester tag 5.75x3 in., front design group 2 (ref 65515), reverse legend Side G, 25/pk",
+      "newName": "Handyman Heavy-Duty Polyester tag 5.75x3 in., front design group 2, reverse legend Side G, 25/pk"
+    },
+    {
+      "row": 868,
+      "internalRef": "HANDYMAN.BRADY.66061",
+      "sourceCode": "66061",
+      "oldName": "Handyman Economy Polyester tag 5.75x3 in., front design group 2 (ref 65515), reverse legend Side B, 25/pk",
+      "newName": "Handyman Economy Polyester tag 5.75x3 in., front design group 2, reverse legend Side B, 25/pk"
+    },
+    {
+      "row": 869,
+      "internalRef": "HANDYMAN.BRADY.66062",
+      "sourceCode": "66062",
+      "oldName": "Handyman Economy Polyester tag 5.75x3 in., front design group 2 (ref 65515), reverse legend Side F, 25/pk",
+      "newName": "Handyman Economy Polyester tag 5.75x3 in., front design group 2, reverse legend Side F, 25/pk"
+    },
+    {
+      "row": 870,
+      "internalRef": "HANDYMAN.BRADY.133490",
+      "sourceCode": "133490",
+      "oldName": "Handyman Economy Polyester tag 5.75x3 in., front design group 2 (ref 65515), reverse legend Side G, 25/pk",
+      "newName": "Handyman Economy Polyester tag 5.75x3 in., front design group 2, reverse legend Side G, 25/pk"
+    },
+    {
+      "row": 871,
+      "internalRef": "HANDYMAN.BRADY.133491",
+      "sourceCode": "133491",
+      "oldName": "Handyman Cardstock tag 5.75x3 in., front design group 2 (ref 65515), reverse legend Side B, 25/pk",
+      "newName": "Handyman Cardstock tag 5.75x3 in., front design group 2, reverse legend Side B, 25/pk"
+    },
+    {
+      "row": 872,
+      "internalRef": "HANDYMAN.BRADY.65450",
+      "sourceCode": "65450",
+      "oldName": "Handyman Cardstock tag 5.75x3 in., front design group 2 (ref 65515), reverse legend Side F, 25/pk",
+      "newName": "Handyman Cardstock tag 5.75x3 in., front design group 2, reverse legend Side F, 25/pk"
+    },
+    {
+      "row": 873,
+      "internalRef": "HANDYMAN.BRADY.133492",
+      "sourceCode": "133492",
+      "oldName": "Handyman Cardstock tag 5.75x3 in., front design group 2 (ref 65515), reverse legend Side G, 25/pk",
+      "newName": "Handyman Cardstock tag 5.75x3 in., front design group 2, reverse legend Side G, 25/pk"
+    },
+    {
+      "row": 874,
+      "internalRef": "HANDYMAN.BRADY.65526",
+      "sourceCode": "65526",
+      "oldName": "Handyman Heavy-Duty Polyester tag 5.75x3 in., front design group 3 (ref 65526), reverse legend Side B, 25/pk",
+      "newName": "Handyman Heavy-Duty Polyester tag 5.75x3 in., front design group 3, reverse legend Side B, 25/pk"
+    },
+    {
+      "row": 875,
+      "internalRef": "HANDYMAN.BRADY.65527",
+      "sourceCode": "65527",
+      "oldName": "Handyman Heavy-Duty Polyester tag 5.75x3 in., front design group 3 (ref 65526), reverse legend Side F, 25/pk",
+      "newName": "Handyman Heavy-Duty Polyester tag 5.75x3 in., front design group 3, reverse legend Side F, 25/pk"
+    },
+    {
+      "row": 876,
+      "internalRef": "HANDYMAN.BRADY.133493",
+      "sourceCode": "133493",
+      "oldName": "Handyman Heavy-Duty Polyester tag 5.75x3 in., front design group 3 (ref 65526), reverse legend Side G, 25/pk",
+      "newName": "Handyman Heavy-Duty Polyester tag 5.75x3 in., front design group 3, reverse legend Side G, 25/pk"
+    },
+    {
+      "row": 877,
+      "internalRef": "HANDYMAN.BRADY.66066",
+      "sourceCode": "66066",
+      "oldName": "Handyman Economy Polyester tag 5.75x3 in., front design group 3 (ref 65526), reverse legend Side B, 25/pk",
+      "newName": "Handyman Economy Polyester tag 5.75x3 in., front design group 3, reverse legend Side B, 25/pk"
+    },
+    {
+      "row": 878,
+      "internalRef": "HANDYMAN.BRADY.66067",
+      "sourceCode": "66067",
+      "oldName": "Handyman Economy Polyester tag 5.75x3 in., front design group 3 (ref 65526), reverse legend Side F, 25/pk",
+      "newName": "Handyman Economy Polyester tag 5.75x3 in., front design group 3, reverse legend Side F, 25/pk"
+    },
+    {
+      "row": 879,
+      "internalRef": "HANDYMAN.BRADY.133494",
+      "sourceCode": "133494",
+      "oldName": "Handyman Economy Polyester tag 5.75x3 in., front design group 3 (ref 65526), reverse legend Side G, 25/pk",
+      "newName": "Handyman Economy Polyester tag 5.75x3 in., front design group 3, reverse legend Side G, 25/pk"
+    },
+    {
+      "row": 880,
+      "internalRef": "HANDYMAN.BRADY.65454",
+      "sourceCode": "65454",
+      "oldName": "Handyman Cardstock tag 5.75x3 in., front design group 3 (ref 65526), reverse legend Side B, 25/pk",
+      "newName": "Handyman Cardstock tag 5.75x3 in., front design group 3, reverse legend Side B, 25/pk"
+    },
+    {
+      "row": 881,
+      "internalRef": "HANDYMAN.BRADY.65455",
+      "sourceCode": "65455",
+      "oldName": "Handyman Cardstock tag 5.75x3 in., front design group 3 (ref 65526), reverse legend Side F, 25/pk",
+      "newName": "Handyman Cardstock tag 5.75x3 in., front design group 3, reverse legend Side F, 25/pk"
+    },
+    {
+      "row": 882,
+      "internalRef": "HANDYMAN.BRADY.133495",
+      "sourceCode": "133495",
+      "oldName": "Handyman Cardstock tag 5.75x3 in., front design group 3 (ref 65526), reverse legend Side G, 25/pk",
+      "newName": "Handyman Cardstock tag 5.75x3 in., front design group 3, reverse legend Side G, 25/pk"
+    },
+    {
+      "row": 883,
+      "internalRef": "HANDYMAN.BRADY.65506",
+      "sourceCode": "65506",
+      "oldName": "Handyman Heavy-Duty Polyester tag 5.75x3 in., front design group 4 (ref 65506), reverse legend Side B, 25/pk",
+      "newName": "Handyman Heavy-Duty Polyester tag 5.75x3 in., front design group 4, reverse legend Side B, 25/pk"
+    },
+    {
+      "row": 884,
+      "internalRef": "HANDYMAN.BRADY.65534",
+      "sourceCode": "65534",
+      "oldName": "Handyman Heavy-Duty Polyester tag 5.75x3 in., front design group 4 (ref 65506), reverse legend Side F, 25/pk",
+      "newName": "Handyman Heavy-Duty Polyester tag 5.75x3 in., front design group 4, reverse legend Side F, 25/pk"
+    },
+    {
+      "row": 885,
+      "internalRef": "HANDYMAN.BRADY.133557",
+      "sourceCode": "133557",
+      "oldName": "Handyman Heavy-Duty Polyester tag 5.75x3 in., front design group 4 (ref 65506), reverse legend Side G, 25/pk",
+      "newName": "Handyman Heavy-Duty Polyester tag 5.75x3 in., front design group 4, reverse legend Side G, 25/pk"
+    },
+    {
+      "row": 886,
+      "internalRef": "HANDYMAN.BRADY.133558",
+      "sourceCode": "133558",
+      "oldName": "Handyman Economy Polyester tag 5.75x3 in., front design group 4 (ref 65506), reverse legend Side B, 25/pk",
+      "newName": "Handyman Economy Polyester tag 5.75x3 in., front design group 4, reverse legend Side B, 25/pk"
+    },
+    {
+      "row": 887,
+      "internalRef": "HANDYMAN.BRADY.66060",
+      "sourceCode": "66060",
+      "oldName": "Handyman Economy Polyester tag 5.75x3 in., front design group 4 (ref 65506), reverse legend Side F, 25/pk",
+      "newName": "Handyman Economy Polyester tag 5.75x3 in., front design group 4, reverse legend Side F, 25/pk"
+    },
+    {
+      "row": 888,
+      "internalRef": "HANDYMAN.BRADY.133559",
+      "sourceCode": "133559",
+      "oldName": "Handyman Economy Polyester tag 5.75x3 in., front design group 4 (ref 65506), reverse legend Side G, 25/pk",
+      "newName": "Handyman Economy Polyester tag 5.75x3 in., front design group 4, reverse legend Side G, 25/pk"
+    },
+    {
+      "row": 889,
+      "internalRef": "HANDYMAN.BRADY.65447",
+      "sourceCode": "65447",
+      "oldName": "Handyman Cardstock tag 5.75x3 in., front design group 4 (ref 65506), reverse legend Side B, 25/pk",
+      "newName": "Handyman Cardstock tag 5.75x3 in., front design group 4, reverse legend Side B, 25/pk"
+    },
+    {
+      "row": 890,
+      "internalRef": "HANDYMAN.BRADY.65448",
+      "sourceCode": "65448",
+      "oldName": "Handyman Cardstock tag 5.75x3 in., front design group 4 (ref 65506), reverse legend Side F, 25/pk",
+      "newName": "Handyman Cardstock tag 5.75x3 in., front design group 4, reverse legend Side F, 25/pk"
+    },
+    {
+      "row": 891,
+      "internalRef": "HANDYMAN.BRADY.133560",
+      "sourceCode": "133560",
+      "oldName": "Handyman Cardstock tag 5.75x3 in., front design group 4 (ref 65506), reverse legend Side G, 25/pk",
+      "newName": "Handyman Cardstock tag 5.75x3 in., front design group 4, reverse legend Side G, 25/pk"
+    },
+    {
+      "row": 892,
+      "internalRef": "HANDYMAN.BRADY.133561",
+      "sourceCode": "133561",
+      "oldName": "Handyman Heavy-Duty Polyester tag 5.75x3 in., front design group 5 (ref 133561), reverse legend Side B, 25/pk",
+      "newName": "Handyman Heavy-Duty Polyester tag 5.75x3 in., front design group 5, reverse legend Side B, 25/pk"
+    },
+    {
+      "row": 893,
+      "internalRef": "HANDYMAN.BRADY.50258",
+      "sourceCode": "50258",
+      "oldName": "Handyman Heavy-Duty Polyester tag 5.75x3 in., front design group 5 (ref 133561), reverse legend Side F, 25/pk",
+      "newName": "Handyman Heavy-Duty Polyester tag 5.75x3 in., front design group 5, reverse legend Side F, 25/pk"
+    },
+    {
+      "row": 894,
+      "internalRef": "HANDYMAN.BRADY.133562",
+      "sourceCode": "133562",
+      "oldName": "Handyman Heavy-Duty Polyester tag 5.75x3 in., front design group 5 (ref 133561), reverse legend Side G, 25/pk",
+      "newName": "Handyman Heavy-Duty Polyester tag 5.75x3 in., front design group 5, reverse legend Side G, 25/pk"
+    },
+    {
+      "row": 895,
+      "internalRef": "HANDYMAN.BRADY.133563",
+      "sourceCode": "133563",
+      "oldName": "Handyman Economy Polyester tag 5.75x3 in., front design group 5 (ref 133561), reverse legend Side B, 25/pk",
+      "newName": "Handyman Economy Polyester tag 5.75x3 in., front design group 5, reverse legend Side B, 25/pk"
+    },
+    {
+      "row": 896,
+      "internalRef": "HANDYMAN.BRADY.133564",
+      "sourceCode": "133564",
+      "oldName": "Handyman Economy Polyester tag 5.75x3 in., front design group 5 (ref 133561), reverse legend Side F, 25/pk",
+      "newName": "Handyman Economy Polyester tag 5.75x3 in., front design group 5, reverse legend Side F, 25/pk"
+    },
+    {
+      "row": 897,
+      "internalRef": "HANDYMAN.BRADY.133565",
+      "sourceCode": "133565",
+      "oldName": "Handyman Economy Polyester tag 5.75x3 in., front design group 5 (ref 133561), reverse legend Side G, 25/pk",
+      "newName": "Handyman Economy Polyester tag 5.75x3 in., front design group 5, reverse legend Side G, 25/pk"
+    },
+    {
+      "row": 898,
+      "internalRef": "HANDYMAN.BRADY.50261",
+      "sourceCode": "50261",
+      "oldName": "Handyman Cardstock tag 5.75x3 in., front design group 5 (ref 133561), reverse legend Side B, 25/pk",
+      "newName": "Handyman Cardstock tag 5.75x3 in., front design group 5, reverse legend Side B, 25/pk"
+    },
+    {
+      "row": 899,
+      "internalRef": "HANDYMAN.BRADY.133566",
+      "sourceCode": "133566",
+      "oldName": "Handyman Cardstock tag 5.75x3 in., front design group 5 (ref 133561), reverse legend Side F, 25/pk",
+      "newName": "Handyman Cardstock tag 5.75x3 in., front design group 5, reverse legend Side F, 25/pk"
+    },
+    {
+      "row": 900,
+      "internalRef": "HANDYMAN.BRADY.133567",
+      "sourceCode": "133567",
+      "oldName": "Handyman Cardstock tag 5.75x3 in., front design group 5 (ref 133561), reverse legend Side G, 25/pk",
+      "newName": "Handyman Cardstock tag 5.75x3 in., front design group 5, reverse legend Side G, 25/pk"
+    },
+    {
+      "row": 901,
+      "internalRef": "HANDYMAN.BRADY.133551",
+      "sourceCode": "133551",
+      "oldName": "Handyman Heavy-Duty Polyester tag 5.75x3 in., front design group 6 (ref 133551), reverse legend Side B, 25/pk",
+      "newName": "Handyman Heavy-Duty Polyester tag 5.75x3 in., front design group 6, reverse legend Side B, 25/pk"
+    },
+    {
+      "row": 902,
+      "internalRef": "HANDYMAN.BRADY.133552",
+      "sourceCode": "133552",
+      "oldName": "Handyman Heavy-Duty Polyester tag 5.75x3 in., front design group 6 (ref 133551), reverse legend Side F, 25/pk",
+      "newName": "Handyman Heavy-Duty Polyester tag 5.75x3 in., front design group 6, reverse legend Side F, 25/pk"
+    },
+    {
+      "row": 903,
+      "internalRef": "HANDYMAN.BRADY.133553",
+      "sourceCode": "133553",
+      "oldName": "Handyman Heavy-Duty Polyester tag 5.75x3 in., front design group 6 (ref 133551), reverse legend Side G, 25/pk",
+      "newName": "Handyman Heavy-Duty Polyester tag 5.75x3 in., front design group 6, reverse legend Side G, 25/pk"
+    },
+    {
+      "row": 904,
+      "internalRef": "HANDYMAN.BRADY.50198",
+      "sourceCode": "50198",
+      "oldName": "Handyman Economy Polyester tag 5.75x3 in., front design group 6 (ref 133551), reverse legend Side B, 25/pk",
+      "newName": "Handyman Economy Polyester tag 5.75x3 in., front design group 6, reverse legend Side B, 25/pk"
+    },
+    {
+      "row": 905,
+      "internalRef": "HANDYMAN.BRADY.50199",
+      "sourceCode": "50199",
+      "oldName": "Handyman Economy Polyester tag 5.75x3 in., front design group 6 (ref 133551), reverse legend Side F, 25/pk",
+      "newName": "Handyman Economy Polyester tag 5.75x3 in., front design group 6, reverse legend Side F, 25/pk"
+    },
+    {
+      "row": 906,
+      "internalRef": "HANDYMAN.BRADY.133554",
+      "sourceCode": "133554",
+      "oldName": "Handyman Economy Polyester tag 5.75x3 in., front design group 6 (ref 133551), reverse legend Side G, 25/pk",
+      "newName": "Handyman Economy Polyester tag 5.75x3 in., front design group 6, reverse legend Side G, 25/pk"
+    },
+    {
+      "row": 907,
+      "internalRef": "HANDYMAN.BRADY.133555",
+      "sourceCode": "133555",
+      "oldName": "Handyman Cardstock tag 5.75x3 in., front design group 6 (ref 133551), reverse legend Side B, 25/pk",
+      "newName": "Handyman Cardstock tag 5.75x3 in., front design group 6, reverse legend Side B, 25/pk"
+    },
+    {
+      "row": 908,
+      "internalRef": "HANDYMAN.BRADY.50250",
+      "sourceCode": "50250",
+      "oldName": "Handyman Cardstock tag 5.75x3 in., front design group 6 (ref 133551), reverse legend Side F, 25/pk",
+      "newName": "Handyman Cardstock tag 5.75x3 in., front design group 6, reverse legend Side F, 25/pk"
+    },
+    {
+      "row": 909,
+      "internalRef": "HANDYMAN.BRADY.133556",
+      "sourceCode": "133556",
+      "oldName": "Handyman Cardstock tag 5.75x3 in., front design group 6 (ref 133551), reverse legend Side G, 25/pk",
+      "newName": "Handyman Cardstock tag 5.75x3 in., front design group 6, reverse legend Side G, 25/pk"
+    },
+    {
+      "row": 910,
+      "internalRef": "HANDYMAN.BRADY.65504",
+      "sourceCode": "65504",
+      "oldName": "Handyman Heavy-Duty Polyester tag 5.75x3 in., front design group 7 (ref 65504), reverse legend Side B, 25/pk",
+      "newName": "Handyman Heavy-Duty Polyester tag 5.75x3 in., front design group 7, reverse legend Side B, 25/pk"
+    },
+    {
+      "row": 911,
+      "internalRef": "HANDYMAN.BRADY.65522",
+      "sourceCode": "65522",
+      "oldName": "Handyman Heavy-Duty Polyester tag 5.75x3 in., front design group 7 (ref 65504), reverse legend Side F, 25/pk",
+      "newName": "Handyman Heavy-Duty Polyester tag 5.75x3 in., front design group 7, reverse legend Side F, 25/pk"
+    },
+    {
+      "row": 912,
+      "internalRef": "HANDYMAN.BRADY.133548",
+      "sourceCode": "133548",
+      "oldName": "Handyman Heavy-Duty Polyester tag 5.75x3 in., front design group 7 (ref 65504), reverse legend Side G, 25/pk",
+      "newName": "Handyman Heavy-Duty Polyester tag 5.75x3 in., front design group 7, reverse legend Side G, 25/pk"
+    },
+    {
+      "row": 913,
+      "internalRef": "HANDYMAN.BRADY.66055",
+      "sourceCode": "66055",
+      "oldName": "Handyman Economy Polyester tag 5.75x3 in., front design group 7 (ref 65504), reverse legend Side B, 25/pk",
+      "newName": "Handyman Economy Polyester tag 5.75x3 in., front design group 7, reverse legend Side B, 25/pk"
+    },
+    {
+      "row": 914,
+      "internalRef": "HANDYMAN.BRADY.66056",
+      "sourceCode": "66056",
+      "oldName": "Handyman Economy Polyester tag 5.75x3 in., front design group 7 (ref 65504), reverse legend Side F, 25/pk",
+      "newName": "Handyman Economy Polyester tag 5.75x3 in., front design group 7, reverse legend Side F, 25/pk"
+    },
+    {
+      "row": 915,
+      "internalRef": "HANDYMAN.BRADY.133549",
+      "sourceCode": "133549",
+      "oldName": "Handyman Economy Polyester tag 5.75x3 in., front design group 7 (ref 65504), reverse legend Side G, 25/pk",
+      "newName": "Handyman Economy Polyester tag 5.75x3 in., front design group 7, reverse legend Side G, 25/pk"
+    },
+    {
+      "row": 916,
+      "internalRef": "HANDYMAN.BRADY.65443",
+      "sourceCode": "65443",
+      "oldName": "Handyman Cardstock tag 5.75x3 in., front design group 7 (ref 65504), reverse legend Side B, 25/pk",
+      "newName": "Handyman Cardstock tag 5.75x3 in., front design group 7, reverse legend Side B, 25/pk"
+    },
+    {
+      "row": 917,
+      "internalRef": "HANDYMAN.BRADY.65444",
+      "sourceCode": "65444",
+      "oldName": "Handyman Cardstock tag 5.75x3 in., front design group 7 (ref 65504), reverse legend Side F, 25/pk",
+      "newName": "Handyman Cardstock tag 5.75x3 in., front design group 7, reverse legend Side F, 25/pk"
+    },
+    {
+      "row": 918,
+      "internalRef": "HANDYMAN.BRADY.133550",
+      "sourceCode": "133550",
+      "oldName": "Handyman Cardstock tag 5.75x3 in., front design group 7 (ref 65504), reverse legend Side G, 25/pk",
+      "newName": "Handyman Cardstock tag 5.75x3 in., front design group 7, reverse legend Side G, 25/pk"
+    },
+    {
+      "row": 919,
+      "internalRef": "HANDYMAN.BRADY.65503",
+      "sourceCode": "65503",
+      "oldName": "Handyman Heavy-Duty Polyester tag 5.75x3 in., front design group 8 (ref 65503), reverse legend Side B, 25/pk",
+      "newName": "Handyman Heavy-Duty Polyester tag 5.75x3 in., front design group 8, reverse legend Side B, 25/pk"
+    },
+    {
+      "row": 920,
+      "internalRef": "HANDYMAN.BRADY.65521",
+      "sourceCode": "65521",
+      "oldName": "Handyman Heavy-Duty Polyester tag 5.75x3 in., front design group 8 (ref 65503), reverse legend Side F, 25/pk",
+      "newName": "Handyman Heavy-Duty Polyester tag 5.75x3 in., front design group 8, reverse legend Side F, 25/pk"
+    },
+    {
+      "row": 921,
+      "internalRef": "HANDYMAN.BRADY.133545",
+      "sourceCode": "133545",
+      "oldName": "Handyman Heavy-Duty Polyester tag 5.75x3 in., front design group 8 (ref 65503), reverse legend Side G, 25/pk",
+      "newName": "Handyman Heavy-Duty Polyester tag 5.75x3 in., front design group 8, reverse legend Side G, 25/pk"
+    },
+    {
+      "row": 922,
+      "internalRef": "HANDYMAN.BRADY.66053",
+      "sourceCode": "66053",
+      "oldName": "Handyman Economy Polyester tag 5.75x3 in., front design group 8 (ref 65503), reverse legend Side B, 25/pk",
+      "newName": "Handyman Economy Polyester tag 5.75x3 in., front design group 8, reverse legend Side B, 25/pk"
+    },
+    {
+      "row": 923,
+      "internalRef": "HANDYMAN.BRADY.66054",
+      "sourceCode": "66054",
+      "oldName": "Handyman Economy Polyester tag 5.75x3 in., front design group 8 (ref 65503), reverse legend Side F, 25/pk",
+      "newName": "Handyman Economy Polyester tag 5.75x3 in., front design group 8, reverse legend Side F, 25/pk"
+    },
+    {
+      "row": 924,
+      "internalRef": "HANDYMAN.BRADY.133546",
+      "sourceCode": "133546",
+      "oldName": "Handyman Economy Polyester tag 5.75x3 in., front design group 8 (ref 65503), reverse legend Side G, 25/pk",
+      "newName": "Handyman Economy Polyester tag 5.75x3 in., front design group 8, reverse legend Side G, 25/pk"
+    },
+    {
+      "row": 925,
+      "internalRef": "HANDYMAN.BRADY.65441",
+      "sourceCode": "65441",
+      "oldName": "Handyman Cardstock tag 5.75x3 in., front design group 8 (ref 65503), reverse legend Side B, 25/pk",
+      "newName": "Handyman Cardstock tag 5.75x3 in., front design group 8, reverse legend Side B, 25/pk"
+    },
+    {
+      "row": 926,
+      "internalRef": "HANDYMAN.BRADY.65442",
+      "sourceCode": "65442",
+      "oldName": "Handyman Cardstock tag 5.75x3 in., front design group 8 (ref 65503), reverse legend Side F, 25/pk",
+      "newName": "Handyman Cardstock tag 5.75x3 in., front design group 8, reverse legend Side F, 25/pk"
+    },
+    {
+      "row": 927,
+      "internalRef": "HANDYMAN.BRADY.133547",
+      "sourceCode": "133547",
+      "oldName": "Handyman Cardstock tag 5.75x3 in., front design group 8 (ref 65503), reverse legend Side G, 25/pk",
+      "newName": "Handyman Cardstock tag 5.75x3 in., front design group 8, reverse legend Side G, 25/pk"
+    },
+    {
+      "row": 928,
+      "internalRef": "HANDYMAN.BRADY.65502",
+      "sourceCode": "65502",
+      "oldName": "Handyman Heavy-Duty Polyester tag 5.75x3 in., front design group 9 (ref 65502), reverse legend Side B, 25/pk",
+      "newName": "Handyman Heavy-Duty Polyester tag 5.75x3 in., front design group 9, reverse legend Side B, 25/pk"
+    },
+    {
+      "row": 929,
+      "internalRef": "HANDYMAN.BRADY.65535",
+      "sourceCode": "65535",
+      "oldName": "Handyman Heavy-Duty Polyester tag 5.75x3 in., front design group 9 (ref 65502), reverse legend Side F, 25/pk",
+      "newName": "Handyman Heavy-Duty Polyester tag 5.75x3 in., front design group 9, reverse legend Side F, 25/pk"
+    },
+    {
+      "row": 930,
+      "internalRef": "HANDYMAN.BRADY.65670",
+      "sourceCode": "65670",
+      "oldName": "Handyman Heavy-Duty Polyester tag 5.75x3 in., front design group 9 (ref 65502), reverse legend Side G, 25/pk",
+      "newName": "Handyman Heavy-Duty Polyester tag 5.75x3 in., front design group 9, reverse legend Side G, 25/pk"
+    },
+    {
+      "row": 931,
+      "internalRef": "HANDYMAN.BRADY.66050",
+      "sourceCode": "66050",
+      "oldName": "Handyman Economy Polyester tag 5.75x3 in., front design group 9 (ref 65502), reverse legend Side B, 25/pk",
+      "newName": "Handyman Economy Polyester tag 5.75x3 in., front design group 9, reverse legend Side B, 25/pk"
+    },
+    {
+      "row": 932,
+      "internalRef": "HANDYMAN.BRADY.66051",
+      "sourceCode": "66051",
+      "oldName": "Handyman Economy Polyester tag 5.75x3 in., front design group 9 (ref 65502), reverse legend Side F, 25/pk",
+      "newName": "Handyman Economy Polyester tag 5.75x3 in., front design group 9, reverse legend Side F, 25/pk"
+    },
+    {
+      "row": 933,
+      "internalRef": "HANDYMAN.BRADY.66052",
+      "sourceCode": "66052",
+      "oldName": "Handyman Economy Polyester tag 5.75x3 in., front design group 9 (ref 65502), reverse legend Side G, 25/pk",
+      "newName": "Handyman Economy Polyester tag 5.75x3 in., front design group 9, reverse legend Side G, 25/pk"
+    },
+    {
+      "row": 934,
+      "internalRef": "HANDYMAN.BRADY.65407",
+      "sourceCode": "65407",
+      "oldName": "Handyman Cardstock tag 5.75x3 in., front design group 9 (ref 65502), reverse legend Side B, 25/pk",
+      "newName": "Handyman Cardstock tag 5.75x3 in., front design group 9, reverse legend Side B, 25/pk"
+    },
+    {
+      "row": 935,
+      "internalRef": "HANDYMAN.BRADY.65408",
+      "sourceCode": "65408",
+      "oldName": "Handyman Cardstock tag 5.75x3 in., front design group 9 (ref 65502), reverse legend Side F, 25/pk",
+      "newName": "Handyman Cardstock tag 5.75x3 in., front design group 9, reverse legend Side F, 25/pk"
+    },
+    {
+      "row": 936,
+      "internalRef": "HANDYMAN.BRADY.65440",
+      "sourceCode": "65440",
+      "oldName": "Handyman Cardstock tag 5.75x3 in., front design group 9 (ref 65502), reverse legend Side G, 25/pk",
+      "newName": "Handyman Cardstock tag 5.75x3 in., front design group 9, reverse legend Side G, 25/pk"
+    },
+    {
+      "row": 937,
+      "internalRef": "HANDYMAN.BRADY.65520",
+      "sourceCode": "65520",
+      "oldName": "Handyman Heavy-Duty Polyester tag 5.75x3 in., front design group 10 (ref 65520), reverse legend Side B, 25/pk",
+      "newName": "Handyman Heavy-Duty Polyester tag 5.75x3 in., front design group 10, reverse legend Side B, 25/pk"
+    },
+    {
+      "row": 938,
+      "internalRef": "HANDYMAN.BRADY.65525",
+      "sourceCode": "65525",
+      "oldName": "Handyman Heavy-Duty Polyester tag 5.75x3 in., front design group 10 (ref 65520), reverse legend Side F, 25/pk",
+      "newName": "Handyman Heavy-Duty Polyester tag 5.75x3 in., front design group 10, reverse legend Side F, 25/pk"
+    },
+    {
+      "row": 939,
+      "internalRef": "HANDYMAN.BRADY.65671",
+      "sourceCode": "65671",
+      "oldName": "Handyman Heavy-Duty Polyester tag 5.75x3 in., front design group 10 (ref 65520), reverse legend Side G, 25/pk",
+      "newName": "Handyman Heavy-Duty Polyester tag 5.75x3 in., front design group 10, reverse legend Side G, 25/pk"
+    },
+    {
+      "row": 940,
+      "internalRef": "HANDYMAN.BRADY.66063",
+      "sourceCode": "66063",
+      "oldName": "Handyman Economy Polyester tag 5.75x3 in., front design group 10 (ref 65520), reverse legend Side B, 25/pk",
+      "newName": "Handyman Economy Polyester tag 5.75x3 in., front design group 10, reverse legend Side B, 25/pk"
+    },
+    {
+      "row": 941,
+      "internalRef": "HANDYMAN.BRADY.66064",
+      "sourceCode": "66064",
+      "oldName": "Handyman Economy Polyester tag 5.75x3 in., front design group 10 (ref 65520), reverse legend Side F, 25/pk",
+      "newName": "Handyman Economy Polyester tag 5.75x3 in., front design group 10, reverse legend Side F, 25/pk"
+    },
+    {
+      "row": 942,
+      "internalRef": "HANDYMAN.BRADY.66065",
+      "sourceCode": "66065",
+      "oldName": "Handyman Economy Polyester tag 5.75x3 in., front design group 10 (ref 65520), reverse legend Side G, 25/pk",
+      "newName": "Handyman Economy Polyester tag 5.75x3 in., front design group 10, reverse legend Side G, 25/pk"
+    },
+    {
+      "row": 943,
+      "internalRef": "HANDYMAN.BRADY.65451",
+      "sourceCode": "65451",
+      "oldName": "Handyman Cardstock tag 5.75x3 in., front design group 10 (ref 65520), reverse legend Side B, 25/pk",
+      "newName": "Handyman Cardstock tag 5.75x3 in., front design group 10, reverse legend Side B, 25/pk"
+    },
+    {
+      "row": 944,
+      "internalRef": "HANDYMAN.BRADY.65452",
+      "sourceCode": "65452",
+      "oldName": "Handyman Cardstock tag 5.75x3 in., front design group 10 (ref 65520), reverse legend Side F, 25/pk",
+      "newName": "Handyman Cardstock tag 5.75x3 in., front design group 10, reverse legend Side F, 25/pk"
+    },
+    {
+      "row": 945,
+      "internalRef": "HANDYMAN.BRADY.65453",
+      "sourceCode": "65453",
+      "oldName": "Handyman Cardstock tag 5.75x3 in., front design group 10 (ref 65520), reverse legend Side G, 25/pk",
+      "newName": "Handyman Cardstock tag 5.75x3 in., front design group 10, reverse legend Side G, 25/pk"
+    },
+    {
+      "row": 946,
+      "internalRef": "HANDYMAN.BRADY.145766",
+      "sourceCode": "145766",
+      "oldName": "Handyman ToughWash Metal-Detectable Tags 5 in. x 3 in. 10 pk (B-869) (145766)",
+      "newName": "Handyman ToughWash Metal-Detectable Tags 5 in. x 3 in. 10 pk"
+    },
+    {
+      "row": 947,
+      "internalRef": "HANDYMAN.BRADY.145767",
+      "sourceCode": "145767",
+      "oldName": "Handyman ToughWash Metal-Detectable Tags 5 in. x 3 in. 10 pk (B-869) (145767)",
+      "newName": "Handyman ToughWash Metal-Detectable Tags 5 in. x 3 in. 10 pk"
+    },
+    {
+      "row": 948,
+      "internalRef": "HANDYMAN.BRADY.145768",
+      "sourceCode": "145768",
+      "oldName": "Handyman ToughWash Metal-Detectable Tags 5 in. x 3 in. 10 pk (B-869) (145768)",
+      "newName": "Handyman ToughWash Metal-Detectable Tags 5 in. x 3 in. 10 pk"
+    },
+    {
+      "row": 949,
+      "internalRef": "HANDYMAN.BRADY.145769",
+      "sourceCode": "145769",
+      "oldName": "Handyman ToughWash Metal-Detectable Tags 5 in. x 3 in. 10 pk (B-869) (145769)",
+      "newName": "Handyman ToughWash Metal-Detectable Tags 5 in. x 3 in. 10 pk"
+    },
+    {
+      "row": 956,
+      "internalRef": "HANDYMAN.SAFE-D-LOCK.VH-E25",
+      "sourceCode": "VH-E25",
+      "oldName": "Handyman Hasp Electroplated (VH-E25)",
+      "newName": "Handyman Hasp Electroplated"
+    },
+    {
+      "row": 957,
+      "internalRef": "HANDYMAN.SAFE-D-LOCK.VH-E39",
+      "sourceCode": "VH-E39",
+      "oldName": "Handyman Hasp Electroplated (VH-E39)",
+      "newName": "Handyman Hasp Electroplated"
+    },
+    {
+      "row": 960,
+      "internalRef": "HANDYMAN.SAFE-D-LOCK.TAG-T01",
+      "sourceCode": "TAG-T01",
+      "oldName": "Handyman Lockout Tags (10pcs/pack) (TAG-T01)",
+      "newName": "Handyman Lockout Tags (10pcs/pack)"
+    },
+    {
+      "row": 961,
+      "internalRef": "HANDYMAN.SAFE-D-LOCK.TAG-T02",
+      "sourceCode": "TAG-T02",
+      "oldName": "Handyman Lockout Tags (10pcs/pack) (TAG-T02)",
+      "newName": "Handyman Lockout Tags (10pcs/pack)"
+    }
+  ]
+}

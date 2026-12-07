@@ -104,8 +104,8 @@ h1, h2, h3 { color: var(--hyperion-navy-950); }
   color: var(--hyperion-navy-950);
 }
 
-/* Hero (template §1.1, §3.3): navy motif until a hero photo exists, then the photo under the §3.3 overlay.
-   hero.js adds .hero-has-photo once src/assets/products/loto/hero.webp loads. */
+/* Hero (template §1.1, §3.3, calibration-gas layout). Background: the supplied photo (src/assets/products/loto/hero.webp) under the §3.3 overlay once
+   hero.js has confirmed the file loads; until then the designed navy backdrop. */
 .hero {
   z-index: 1;
   border-top: 0;
@@ -116,29 +116,106 @@ h1, h2, h3 { color: var(--hyperion-navy-950); }
   background-size: cover;
   background-position: center;
 }
-.hero.hero-has-photo {
-  background-image:
-    linear-gradient(90deg, rgba(4,33,53,.86) 0%, rgba(4,33,53,.70) 38%, rgba(4,33,53,.30) 68%, rgba(4,33,53,.08) 100%),
-    var(--hero-photo);
-  background-position: center right;
+/* With the photo (hero.webp, 2400 × 1601): one photo covers the hero. The station and the worker sit in the right 60%,
+   so the photo is anchored to the right and a little below the top; the §3.3 overlay keeps the copy on the left readable. */
+.hero.hero-has-photo { overflow: hidden; isolation: isolate; background-image: none; }
+.hero-backdrop { display: none; }
+.hero-has-photo .hero-backdrop { position: absolute; inset: 0; z-index: -1; display: block; }
+.hero-backdrop-photo { position: absolute; top: 0; bottom: 0; right: 0; left: 24%; background: var(--hero-photo) 50% 30% / cover no-repeat; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22%); mask-image: linear-gradient(90deg, transparent 0, #000 22%); }
+@media (max-width: 1023.98px) { .hero-backdrop-photo { left: 0; -webkit-mask-image: none; mask-image: none; background-position: 66% 30%; } }
+.hero-backdrop::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(4,33,53,.86) 0%, rgba(4,33,53,.70) 38%, rgba(4,33,53,.30) 68%, rgba(4,33,53,.08) 100%);
 }
 @media (max-width: 767.98px) {
-  .hero, .hero.hero-has-photo { background-image: linear-gradient(180deg, rgba(4,33,53,.84) 0%, rgba(4,33,53,.74) 100%), var(--hero-photo, url('../assets/products/loto/hero-motif.svg')); }
+  .hero-backdrop::after { background: linear-gradient(180deg, rgba(4,33,53,.84) 0%, rgba(4,33,53,.74) 100%); }
 }
-.hero-inner { position: relative; display: block; min-height: 400px; padding-block: 64px; }
-@media (max-width: 1023.98px) { .hero-inner { min-height: 360px; padding-block: 48px 64px; } }
-@media (max-width: 767.98px) { .hero-inner { min-height: 0; padding-block: 40px 48px; } }
+@media (max-width: 767.98px) {
+  /* Copy spans the full width on phones, so darken the whole background evenly. */
+  .hero {
+    background-image:
+      linear-gradient(180deg, rgba(4,33,53,.84) 0%, rgba(4,33,53,.74) 100%),
+      url('../assets/products/loto/hero-motif.svg');
+  }
+}
+
+.hero-inner { position: relative; display: block; min-height: 560px; padding-block: 64px 48px; }
+@media (max-width: 1023.98px) { .hero-inner { min-height: 0; padding-block: 48px; } }
+@media (max-width: 767.98px) { .hero-inner { padding-block: 40px 48px; } }
 .hero-copy { position: relative; z-index: 1; }
+
 .hero .eyebrow { margin-bottom: 12px; color: #fff; font-size: 14px; font-weight: 700; letter-spacing: .12em; }
 .hero .eyebrow-accent { margin-left: .4em; color: #ff8a73; }
-.hero h1 { color: #fff; font-size: 40px; font-weight: 700; line-height: 1.2; letter-spacing: 0; }
-.hero-title-second { display: block; color: #c7ddea; white-space: normal; text-wrap: wrap; }
-@media (max-width: 767.98px) { .hero h1 { font-size: 28px; } }
+.hero h1 { max-width: 500px; color: #fff; font-size: 40px; font-weight: 700; line-height: 1.2; letter-spacing: 0; }
+.hero-title-second { display: block; color: #c7ddea; white-space: normal; text-wrap: wrap; } /* break like the mockup: "…reliable / detectors." */
+.hero-intro { max-width: 480px; margin-top: 16px; color: rgb(255 255 255 / 88%); font-size: 20px; line-height: 1.5; text-wrap: pretty; }
+@media (max-width: 767.98px) {
+  .hero h1 { font-size: 28px; }
+  .hero-intro { font-size: 16px; }
+}
+
 .hero-actions { gap: 16px; margin-top: 32px; }
 .hero-action { gap: 12px; }
 .hero-action .icon, .hero-action .icon svg { width: 20px; height: 20px; }
 .hero-actions .button-primary { min-width: 208px; justify-content: center; }
 @media (max-width: 767.98px) { .hero-actions { margin-top: 24px; } .hero-actions .button-primary { min-width: 0; } }
+
+/* Facts panel: one glass panel, 2 × 2 grid of equal cells (icon tile + bold value + one-line label).
+   Fixed shape at every width, so labels never wrap into ragged columns and the panel stays left of the cylinders. */
+.hero-facts {
+  display: inline-grid; grid-template-columns: repeat(2, max-content); gap: 16px 48px;
+  margin: 32px 0 0; padding: 16px 24px; list-style: none;
+  border: 1px solid rgb(255 255 255 / 12%); border-radius: 12px;
+  background: rgb(4 33 53 / 55%); backdrop-filter: blur(6px);
+}
+.hero-fact { display: flex; align-items: center; gap: 12px; }
+.hero-fact-icon {
+  display: grid; flex: 0 0 44px; place-items: center; width: 44px; height: 44px;
+  border: 1px solid rgb(255 255 255 / 18%); border-radius: 10px; background: rgb(255 255 255 / 6%); color: #ff8a73;
+}
+.hero-fact-icon svg { width: 24px; height: 24px; }
+.hero-fact-text { display: flex; flex-direction: column; }
+.hero-fact-value { color: #fff; font-size: 20px; font-weight: 700; line-height: 1.2; white-space: nowrap; text-transform: uppercase; font-variant-numeric: tabular-nums; }
+.hero-fact-label { color: rgb(255 255 255 / 72%); font-size: 14px; line-height: 1.5; white-space: nowrap; }
+@media (max-width: 767.98px) {
+  /* Phones: full-width panel, two equal columns; a long label may wrap between words. */
+  .hero-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 24px; padding: 16px; }
+  .hero-fact { gap: 8px; }
+  .hero-fact-icon { flex-basis: 40px; width: 40px; height: 40px; }
+  .hero-fact-value { font-size: 16px; }
+  .hero-fact-label { white-space: normal; }
+}
+
+/* Gas card: a real mixture from the catalogue, top right. A compact glass panel so the photo shows through.
+   Its width (184px) is also used by .hero-backdrop-photo's --anchor — change both together. */
+.hero-gas-card {
+  position: absolute; top: 88px; right: 0; z-index: 1; /* right edge = content column = header edge */
+  width: 184px; margin: 0; padding: 4px 16px;
+  border: 1px solid rgb(255 255 255 / 16%); border-top: 2px solid var(--hyperion-red); border-radius: 12px;
+  background: rgb(6 38 61 / 42%); box-shadow: 0 8px 24px rgb(2 20 32 / 20%);
+  -webkit-backdrop-filter: blur(10px) saturate(120%); backdrop-filter: blur(10px) saturate(120%);
+}
+.hero-gas-row { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid rgb(255 255 255 / 12%); font-size: 16px; line-height: 1.2; }
+.hero-gas-row:last-child { border-bottom: 0; }
+.hero-gas-row dt { color: rgb(255 255 255 / 80%); }
+.hero-gas-row dd { margin: 0; color: #fff; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; text-shadow: 0 1px 6px rgb(4 33 53 / 50%); }
+/* Below 1280px the card would sit on the cylinders, so it is desktop-only. */
+@media (max-width: 1279.98px) { .hero-gas-card { display: none; } }
+
+/* Stand-in until the photo exists: cylinders on a light panel, between the copy and the gas card.
+   The photo multiplies onto the panel so its white backdrop disappears. Wide screens only. */
+.hero-stage {
+  position: absolute; top: 64px; right: 324px; width: 300px; aspect-ratio: 1; margin: 0; overflow: hidden;
+  border-top: 3px solid var(--hyperion-red); border-radius: 16px;
+  background:
+    linear-gradient(rgb(6 38 61 / 5%) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, rgb(6 38 61 / 5%) 1px, transparent 1px) 0 0 / 24px 24px,
+    radial-gradient(circle at 50% 42%, #fff 0%, #f1f6f9 62%, #dce8f0 100%);
+  box-shadow: 0 16px 36px rgb(2 20 32 / 35%);
+}
+.hero-stage-image { display: block; width: 100%; height: 100%; object-fit: contain; transform: scale(1.1); mix-blend-mode: multiply; }
+.hero-has-photo .hero-stage { display: none; }
+@media (max-width: 1279.98px) { .hero-stage { display: none; } }
 
 .hero-title-second { color: #c7ddea; }
 .eyebrow { color: #ffc0b3; }
@@ -389,9 +466,22 @@ a.contact-chat-link,
   white-space: nowrap;
 }
 
-/* No product search card on this page, so nothing overlaps the feature section:
-   the shop section starts with normal section padding and the configurator heads it without a divider. */
+/* The shop section starts with normal section padding (product search first, then the configurator). */
 .shopping-layout { margin-top: 0; padding-top: 96px; }
 .shopping-main > .configurator { border-top: 0; padding-top: 0; }
 @media (max-width: 1023.98px) { .shopping-layout { padding-top: 64px; } }
 @media (max-width: 767.98px) { .shopping-layout { margin-top: 0; padding-top: 48px; } }
+
+/* Three facts on one line (2026-12-04). */
+@media (min-width: 768px) {
+  .hero-facts { grid-template-columns: repeat(2, max-content); gap: 0 28px; padding: 14px 20px; }
+  .hero-fact { gap: 10px; }
+  .hero-fact-icon { flex-basis: 36px; width: 36px; height: 36px; }
+  .hero-fact-icon svg { width: 20px; height: 20px; }
+  .hero-fact-value { font-size: 17px; }
+}
+@media (max-width: 767.98px) {
+  .hero-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 12px; }
+  .hero-fact { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .hero-fact-value { font-size: 13px; white-space: normal; }
+}

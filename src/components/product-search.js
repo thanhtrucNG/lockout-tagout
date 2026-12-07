@@ -13,7 +13,7 @@ export function createProductSearch(catalogue, cart, announce) {
   section.setAttribute('aria-labelledby', 'lookup-title');
   const panel = element('div', 'lookup-panel');
   const heading = element('div', 'lookup-heading');
-  const title = element('h2', '', t('Product search / lookup'));
+  const title = element('h2', '', t('Product search'));
   title.id = 'lookup-title';
   heading.append(title);
   const form = element('form', 'search-form');
@@ -72,7 +72,11 @@ export function createProductSearch(catalogue, cart, announce) {
     shown += next.length;
     const scrollTop = grid.scrollTop;
     const contents = groupSearchResults(matches.slice(0, shown)).map(group => {
-      if (!group.shared) return cards.get(group.products[0].id);
+      if (!group.shared) {
+        const card = cards.get(group.products[0].id);
+        card.classList.remove('grouped-result');
+        return card;
+      }
       const family = element('section', 'search-family');
       const first = group.products[0];
       family.dataset.family = first.product_family_id;

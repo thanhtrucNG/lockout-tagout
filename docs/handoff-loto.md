@@ -61,3 +61,31 @@ Rules applied (full list in `../LOTO/reports/merge-report-loto.csv`):
 
 ## Catalogue v2 (6 Oct)
 New layout (cover band, 11 full-page section openers, photo cards with "From" price, name-based tables). Core rules: every row prints the **Odoo product name** and the **Public Reference** from `LOTO_Odoo_Import_v2.xlsx`; Internal Reference never printed. Names with a producer / product-line / part number are cleaned for print only (`../lockout-tagout-catalogue/build/names-sanitised.txt`, 37 names; they still differ from Odoo until renamed there). Rebuild: `2-prepare-data.mjs`, `3-render.mjs --preview`, `4-verify.mjs` (needs pdftotext on PATH; checks every Public Reference/name/price once in body and index, no producer or internal reference text). EN 62 pages / 5.3 MB, VI 61 pages / 5.5 MB. Photos unchanged (see `LOTO_PDF_Catalogue_Audit.xlsx`).
+
+## Odoo import v3 + catalogue v6 (9 Oct)
+Rules in `memory/loto-odoo-workflow-rules.md` (smallest MSC branch, HANDYMAN. internal refs, name rule, footer with address + links). `../LOTO/LOTO_Odoo_Import_v3.xlsx` (builder `scripts/odoo/make-import-v3.mjs` from `make-import-v2.mjs` + `patch-v3.mjs`; check `verify-import-v3.mjs`): existing items in a wrong branch are renumbered inside the right one (sheet "Public Reference moves"), every Internal Reference is PRODUCER.<code>, the user's pre-typed Public References in `LOTO/23.7.4/23.7.4.10.xlsx` (rows with blank name) are honoured for the 10 new .10 SKUs. Catalogue PDFs read Import v3 (sheet 5 = Cross-reference), footer on every page has address and mailto / website / wa.me links.
+
+## Catalogue v12: new structure (11 Oct)
+Rebuilt from `LOTO-catalogue-structure.txt`: cover, 3 intro pages (lockout tagout means a lot, section map, common equipment by industry), two-level contents, 8 sections (padlocks, group lockout, kits, stations, storage, devices, additional devices, tagout), index, back cover. Structure + bilingual copy: `../lockout-tagout-catalogue/scripts/structure.mjs` (every product type is claimed once; build fails otherwise). Layout: compact group cards (small 3-column cards, wide cards with photo column + table), guidance blocks. Build: `2-prepare-data.mjs`, `7-extra-images.mjs` (supplied images), `3-render.mjs`, `4-verify.mjs`, `8-image-risk.mjs` -> `LOTO/LOTO_Catalogue_Image_Risk_List.xlsx`. No letters or numbers in headings. 49 pages, EN 4.4 MB / VI 4.6 MB.
+
+## Catalogue v13: open layout (11 Oct)
+Framed cards, tinted boxes and tilted tiles removed. Groups are open: floating photo, bold title, bullets, navy-header table (`template/catalogue-v4.css`, last stylesheet). Small groups flow into three independent columns (shortest first); large groups are photo + text above a full-width table; section openers lose the white list card. 53 pages, EN 4.0 MB / VI 4.1 MB.
+
+## Catalogue v14 (11 Oct)
+No "From $x". Brady photos reused as they are (re-extracted at 360 dpi, max 1600 px; no painting over brand marks; every group has its own photo except where Brady has none: kits share the closest kit shots, fire alarm kit has none). Layout balance: small groups are placed in bands of 2-3 columns chosen so the columns can be levelled (photo areas grow to the picture's real height); a group that cannot be levelled stands alone full width; a leftover single group is never orphaned; `fillPages()` spends leftover page height on table rows, wide photos, bands and gaps. Audit with `node scripts/layout-check.mjs en|vi`. 53 pages EN / 52 VI, 5.8 / 5.9 MB.
+
+## Catalogue v15 (11 Oct): no prices
+No price column, no price wording (cover, intro, back cover, tables, index). Tables are Public Reference + product name only. `4-verify.mjs` now fails if a price appears. Rule: the printed catalogue carries no prices; prices live on the website only.
+
+## Catalogue v16: picture galleries (10 Oct)
+Each group now shows 2-9 Brady pictures (`scripts/gallery.mjs`: lifestyle hero + close-ups + variant shots, curated on the contact sheets; mosaic on wide groups, hero + 3 thumbnails on small cards, picture strip in the padlock features block). 295 photos used (was 116). Web photos 640 px / q0.78. 52 pages EN / 54 VI, 11 MB. Risk list has one row per picture.
+
+## Catalogue v18: Brady-style tables (10 Oct)
+Tables are Ref. | Description | Color | Keying | Qty. (`scripts/table-attrs.mjs` splits each Odoo name; words shared by a group go to an italic caption under the group title; the brand prefix is not repeated). The full Odoo name is printed in the index only. `4-verify.mjs` checks every printed attribute and caption. Sections that would end on a nearly empty page are paginated again tighter (`tight1/2`). 49 pages EN / 47 VI.
+
+## Landing page rebuilt on the Calibration Gas template (7 Dec)
+Same theme and layout as `calibration-gas` (read-only reference): Inter + Oswald, header (SEARCH · PRODUCTS · CATALOGUE · NEED SUPPORT?), hero with photo + two facts, "Why Handyman" story strip, search card, one-step-at-a-time wizard (`purchase-stepper.js`, steps rebuilt from the visible ones), ZaloPay Gateway only, footer with legal row, closing sales line. Vietnamese is the default language (`?lang=en` for English). Previous version: `../lockout-tagout-old-landing`.
+- **Products:** the 1,005 rows of `LOTO/LOTO_and_devices_23.7.4_full_catalog_price_blank.xlsx`. `node scripts/loto/apply-book.mjs` (needs the catalogue builder's `build/data-*.json`) -> `data-source/loto-book.json`, then `node scripts/build-loto-data.mjs`, then `node scripts/loto/copy-item-photos.mjs` and build again. Product code shown = Public Reference; every name starts with Handyman.
+- **Prices:** 227 from the book, 778 estimated (list in `docs/price-estimates-loto.csv`); the site shows list x 0.9.
+- **Photos:** hero + story tiles from `LOTO/LOTO image for catalogue` (`../lockout-tagout-catalogue/scripts/9-site-images.mjs`); 225 products have their own photo (user files + Odoo thumbnails), the rest show "Image unavailable". Brady photos are NOT used on the site.
+- **Open:** hero and story photos show third-party marks in places (Brady tags, Quincy compressor); slogan pictures not supplied; Vietnamese copy needs review.

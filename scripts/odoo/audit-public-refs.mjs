@@ -9,7 +9,7 @@ import { writeXlsx } from '../catalog/xlsx.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const downloads = path.resolve(root, '..');
 const book = path.join(downloads, 'LOTO/LOTO_Odoo_Import_v2.xlsx');
-const official = new Map(rowsToObjects(readXlsx(path.join(downloads, 'Official Product Category - DLV - Name to ID.xlsx'))).map(r => [r.ID, r.Name]));
+const official = new Map(rowsToObjects(readXlsx([path.join(downloads, 'Official Product Category - DLV - Name to ID.xlsx'), path.join(downloads, 'LOTO/Official Product Category including ID.xlsx')].find(f => fs.existsSync(f)))).map(r => [r.ID, r.Name]));
 const codeOfCat = id => (official.get(id)?.match(/^([\d.]+)\s/) ?? [])[1] ?? '';
 const importRows = rowsToObjects(readXlsx(book, { sheet: 1 }));
 const leftOut = rowsToObjects(readXlsx(book, { sheet: 2 }));          // not in catalogue: Internal Reference | Name | Public Reference | Sales Price | Category | Source file
@@ -22,7 +22,7 @@ const src = fs.readFileSync(path.join(root, 'scripts/odoo/make-import-v2.mjs'), 
 const mapSrc = src.slice(src.indexOf('const TYPE_CATEGORY = new Map(['), src.indexOf(']);', src.indexOf('const TYPE_CATEGORY = new Map([')) + 3);
 const TYPE_CATEGORY = new Function(`const T = (code, ...types) => types.map(t => [t, code]); ${mapSrc}; return TYPE_CATEGORY;`)();
 
-const NOT_LOTO = /daihatsu|klaxon|jobird|phc\.|chemical storage refrigerator|medical trolley|lucky ?line|outboard engine lock|lifejacket|immersion suit|fire hose|fire fighting|breathing apparatus|zener|galvanic|ELOCK/i;
+const NOT_LOTO = /daihatsu|klaxon|jobird|phc\.|chemical storage refrigerator|medical trolley|lucky ?line|outboard engine lock|lifejacket|immersion suit|fire hose|fire fighting|breathing apparatus|zener|galvanic/i;
 const pubCount = new Map(); for (const r of [...importRows, ...leftOut]) pubCount.set(r['Public Reference'], (pubCount.get(r['Public Reference']) ?? 0) + 1);
 
 const out = [];

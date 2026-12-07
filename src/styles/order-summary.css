@@ -28,8 +28,8 @@
 .order-row .quantity-stepper { background: rgb(255 255 255 / 97%); border-color: rgb(18 59 91 / 15%); border-radius: 8px; overflow: hidden; }
 .order-row .quantity-stepper > button, .order-row .quantity-stepper > input { background: transparent; color: var(--navy); border-color: rgb(18 59 91 / 15%); }
 .order-line-subtotal { margin-left: auto; color: #fff; font-size: var(--text-sm); font-weight: 700; overflow-wrap: anywhere; }
-.order-remove { position: absolute; top: 10px; right: 9px; min-height: 0; min-width: 0; padding: 2px 4px; background: transparent; border: 0; color: rgb(255 255 255 / 86%); text-decoration: underline; text-underline-offset: 3px; font-size: var(--text-xs); line-height: 1.2; }
-.order-remove:hover { color: #fff; }
+.order-remove { position: absolute; top: 6px; right: 6px; display: grid; place-items: center; width: 28px; height: 28px; min-height: 0; min-width: 0; padding: 0; background: transparent; border: 0; border-radius: 50%; color: rgb(255 255 255 / 86%); font-size: 22px; line-height: 1; cursor: pointer; }
+.order-remove:hover { color: #fff; background: rgb(255 255 255 / 14%); }
 .order-totals { flex-shrink: 0; padding: 18px var(--summary-inset); border-top: 1px solid rgb(255 255 255 / 12%); }
 .order-total-line { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-2); }
 .order-total-line > span { color: #b8c8d4; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; }

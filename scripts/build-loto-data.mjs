@@ -1,4 +1,4 @@
-// Generates src/data/{products,families,taxonomy,configurator}.json and src/data/labels-vi.js from data-source/loto.json.
+// Generates src/data/{products,families,taxonomy,configurator}.json and src/data/labels-vi.js from data-source/loto-book.json.
 // Usage: node scripts/build-loto-data.mjs [--dry-run]
 // The generated files are never hand-edited (template §12); change the source (or the merge script) and re-run.
 import fs from 'node:fs';
@@ -6,7 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const source = JSON.parse(fs.readFileSync(path.join(root, 'data-source/loto.json'), 'utf8'));
+const source = JSON.parse(fs.readFileSync(path.join(root, 'data-source/loto-book.json'), 'utf8'));
 const dryRun = process.argv.includes('--dry-run');
 const problems = [];
 
@@ -32,9 +32,10 @@ const products = source.products.map(item => {
   ids.add(item.id);
   if (!Number.isSafeInteger(item.price_vnd) || item.price_vnd <= 0) problems.push(`${item.id}: missing price`);
   for (const label of [item.fam, item.dim, item.ed]) addLabel(label);
-  const nameEn = withFamily(concept, item.fam, 'en'), nameVi = withFamily(concept, item.fam, 'vi');
+  // every shown name starts with Handyman (workflow rule 4); the book's own name wins where the item comes from it
+  const nameEn = item.name_en ?? `Handyman ${withFamily(concept, item.fam, 'en')}`, nameVi = item.name_vi ?? `Handyman ${withFamily(concept, item.fam, 'vi')}`;
   return {
-    id: item.id, barcode: item.id, internal_reference: item.id,
+    id: item.id, barcode: item.pub ?? item.id, internal_reference: item.id,   // product code shown = Public Reference
     product_family_id: item.family_id, customer_category_id: concept.category_id,
     display_name_en: nameEn, display_name_vi: nameVi,
     original_name_en: `${nameEn} ${item.dim.en}`, original_name_vi: `${nameVi} ${item.dim.vi}`,
@@ -52,7 +53,7 @@ const families = [...byFamily.values()].map(({ item, skus }) => {
   const first = products.find(product => product.id === skus[0]);
   return {
     id: item.family_id, product_family_id: item.family_id, customer_category_id: concept.category_id,
-    display_name_en: withFamily(concept, item.fam, 'en'), display_name_vi: withFamily(concept, item.fam, 'vi'),
+    display_name_en: `Handyman ${withFamily(concept, item.fam, 'en')}`, display_name_vi: `Handyman ${withFamily(concept, item.fam, 'vi')}`,
     design_en: item.fam.en, design_vi: item.fam.vi,
     impa_code: null, direction: '', dimensions_display: first.dimensions_display, sku_ids: skus, image_url: skus.map(id => products.find(product => product.id === id).image_url).find(Boolean) ?? '',
   };
@@ -60,7 +61,7 @@ const families = [...byFamily.values()].map(({ item, skus }) => {
 
 const usedCategories = source.categories.filter(category => products.some(product => product.customer_category_id === category.id));
 const taxonomy = {
-  source: 'data-source/loto.json',
+  source: 'data-source/loto-book.json',
   groups: usedCategories.map((category, index) => ({
     id: category.id, label_en: category.en, label_vi: category.vi, order: index + 1,
     family_count: families.filter(family => family.customer_category_id === category.id).length,
@@ -69,7 +70,7 @@ const taxonomy = {
 };
 
 const configurator = {
-  source: 'data-source/loto.json',
+  source: 'data-source/loto-book.json',
   branches: Object.fromEntries(usedCategories.map(category => [category.id, ['customer_category_id', 'config_concept', 'product_family_id', 'dimensions_display', 'edition']])),
   concepts: source.concepts.map(concept => {
     const familyIds = families.filter(family => family.id.startsWith(`${concept.id}:`)).map(family => family.id);

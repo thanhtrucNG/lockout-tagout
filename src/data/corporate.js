@@ -5,6 +5,9 @@ export const corporate = Object.freeze({
   legal_vi: 'CÔNG TY CP ĐẦU TƯ THƯƠNG MẠI DỊCH VỤ VÀ TƯ VẤN ĐỖ LÊ VŨ',
   legal_en: 'DLV CORPORATION',
   tax_code: '0307940363',
+  // Legal name shown in the footer (same on the EN and VI pages), and the Ministry of Industry and Trade notice.
+  legal_name: 'Công ty Cổ phần Đầu tư Thương mại Dịch vụ và Tư vấn Đỗ Lê Vũ',
+  moit_href: 'https://online.gov.vn/Home/WebDetails/143205',
   address: '29 Nguyen Van Quy Street, Tan Thuan Ward, Ho Chi Minh City, Vietnam',
   address_vi: '29 Nguyễn Văn Quỳ, Phường Tân Thuận, Thành phố Hồ Chí Minh, Việt Nam',
   phone: '(+84) 347 099 905', phone_href: 'tel:+84347099905',

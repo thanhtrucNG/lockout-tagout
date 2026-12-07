@@ -30,6 +30,7 @@ export function createHeader() {
   links.id = 'header-section-links';
 
   const sectionLinks = [
+    ['SEARCH', '#product-lookup'],
     ['ORDER', '#find-your-sign'],
   ];
 
@@ -47,12 +48,10 @@ export function createHeader() {
     links.append(link);
   }
 
-  if (productProfile.catalogueURL) {
-    const catalogue = element('a', 'header-section-link header-catalogue-link', t('CATALOGUE'));
-    catalogue.href = `${baseURL}${productProfile.catalogueURL}`;
-    catalogue.download = productProfile.catalogueFile;
-    links.append(catalogue);
-  }
+  const catalogue = element('a', 'header-section-link header-catalogue-link', t('CATALOGUE'));
+  catalogue.href = `${baseURL}${productProfile.catalogueURL}`;
+  catalogue.download = productProfile.catalogueFile;
+  links.append(catalogue);
 
   // Contact sales opens the three direct contact options (phone, WhatsApp, Zalo) — no form.
   const mobileSales = createContactSales({ id: 'contact-options-menu', variant: 'menu', baseURL, onPick: () => close() });

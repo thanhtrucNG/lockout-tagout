@@ -2,8 +2,7 @@ import { element } from '../lib/dom.js';
 import { t } from '../lib/locale.js';
 import { corporate } from '../data/corporate.js';
 
-// Same footer as the specs catalogue (HandyPad reference), without its tagline:
-// one navy ocean band with a single row of contact links. The filled icons are the
+// One navy ocean band (also used by the catalogue). The filled icons are the
 // catalogue's own; Zalo uses its app icon.
 const ICONS = {
   mail: '<path fill="currentColor" d="M3.5 4.5h17A1.5 1.5 0 0 1 22 6v12a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18V6a1.5 1.5 0 0 1 1.5-1.5zm.8 2.2v.4l7.7 5.4 7.7-5.4v-.4zm15.4 2.8-7.1 5a1 1 0 0 1-1.2 0l-7.1-5v7.8h15.4z"/>',
@@ -33,27 +32,49 @@ function contactLink(label, href, iconName) {
   return link;
 }
 
+// Two columns (2026-12-02 redesign): the company block (legal name, tax code, Bộ Công Thương badge — required
+// for payment-provider checks, template §10) on the left; "Contact" and the five links in a 2-column grid on the right.
 export function createFooter() {
   const footer = element('footer', 'site-footer');
+  const band = element('div', 'footer-band');
+  const grid = element('div', 'container footer-grid');
 
-  const band = element('nav', 'footer-band');
-  band.id = 'contact';
-  band.setAttribute('aria-label', t('Contact'));
-  const links = element('div', 'container footer-links');
-  // "Contact:" leads the row of links on wide screens; the nav's aria-label already says it.
-  const heading = element('span', 'footer-title', `${t('Contact')}:`);
-  heading.setAttribute('aria-hidden', 'true');
+  // Company block. The legal name stays Vietnamese on both pages; only "Tax code" is translated.
+  const legal = element('div', 'footer-legal');
+  const company = element('p', 'footer-company');
+  company.append(element('span', 'footer-company-name', corporate.legal_name), element('span', 'footer-tax', `${t('Tax code')}: ${corporate.tax_code}`));
+  const badge = element('a', 'footer-badge');
+  badge.href = corporate.moit_href;
+  badge.target = '_blank';
+  badge.rel = 'noopener';
+  const badgeImage = element('img');
+  badgeImage.src = './assets/badges/bo-cong-thuong-da-thong-bao.png';
+  badgeImage.alt = 'Đã thông báo Bộ Công Thương';
+  badgeImage.width = 690;
+  badgeImage.height = 261;
+  badgeImage.loading = 'lazy';
+  badge.append(badgeImage);
+  legal.append(company, badge);
+
+  // Contacts: heading + the five links (same targets as the header's CONTACT SALES menu).
+  const contact = element('nav', 'footer-contact');
+  contact.id = 'contact';
+  contact.setAttribute('aria-labelledby', 'footer-contact-title');
+  const heading = element('h2', 'footer-title', t('Contact'));
+  heading.id = 'footer-contact-title';
+  const links = element('div', 'footer-links');
   const digits = corporate.phone_href.replace(/\D/g, '');
   links.append(
-    heading,
     contactLink(corporate.email, `mailto:${corporate.email}`, 'mail'),
     contactLink(corporate.website, corporate.website_href, 'globe'),
     contactLink('Facebook', corporate.facebook_href, 'facebook'),
     contactLink('WhatsApp', `https://wa.me/${digits}`, 'whatsapp'),
     contactLink(corporate.zalo_label, corporate.zalo_href, 'zalo'),
   );
-  band.append(links);
+  contact.append(heading, links);
 
+  grid.append(legal, contact);
+  band.append(grid);
   footer.append(band);
   return footer;
 }

@@ -1,4 +1,5 @@
 import { element, icon } from '../lib/dom.js';
+import { showStep } from './purchase-stepper.js';
 import { language, t, tn } from '../lib/locale.js';
 import { formatPrice } from '../lib/storefront.js';
 import { orderTotals } from '../cart/order-totals.js';
@@ -103,6 +104,7 @@ export function createOrderSummary({ catalogue, cart, announce, checkout }) {
     return visible >= threshold;
   }
   function smoothScrollToTarget(target) {
+    showStep(target); // the wizard shows one step at a time: open the target step first
     scrollToElement(target, { onDone: refreshNextActionVisibility, focus: true });
   }
   function refreshNextActionVisibility() {
@@ -130,7 +132,7 @@ export function createOrderSummary({ catalogue, cart, announce, checkout }) {
     // Order Summary is created before the workflow is mounted, so resolving
     // the target lazily ensures the CTA also appears for carts restored on load.
     actionTargetSelector = state.paymentUnlocked ? '#order-payment' : '#contact-shipping';
-    nextAction.textContent = t(state.paymentUnlocked ? 'Pay now' : 'Order');
+    nextAction.textContent = t(state.paymentUnlocked ? 'Pay now' : 'PROCEED TO CHECKOUT');
     nextAction.setAttribute('aria-label', t(state.paymentUnlocked ? 'Go to payment' : 'Go to Contact & Shipping'));
     refreshNextActionVisibility();
   }

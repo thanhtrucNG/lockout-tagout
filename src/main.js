@@ -1,18 +1,15 @@
 import { createFooter } from './components/footer.js';
+import { installClearShortcut } from './lib/clear-saved-data.js';
 
 const productsURL = './src/data/products.json';
 const familiesURL = './src/data/families.json';
 const taxonomyURL = './src/data/taxonomy.json';
 const configuratorURL = './src/data/configurator.json';
-// Every price shown is the list price in products.json × PRICE_FACTOR (template §12.2: 10% off from 2026-10-03).
-// The data keeps the list prices; ending or changing the discount = changing this one number.
-const PRICE_FACTOR = 0.9;
-const pricePercent = Math.round(PRICE_FACTOR * 100);
-// VND to the whole đồng, USD to the cent. Integer maths so a half rounds up reliably (2.85 → 256.5¢ → 2.57).
-const discounted = ({ VND, USD }) => ({
-  VND: Math.round(VND * pricePercent / 100),
-  USD: Math.round(Math.round(USD * 100) * pricePercent / 100) / 100,
-});
+// Prices: list price × PRICE_FACTOR (10% off, template §12.2) — see lib/pricing.js.
+import { discounted } from './lib/pricing.js';
+import { createProductConfigurator } from './components/product-configurator.js';
+import { createProductSearch } from './components/product-search.js';
+import { createFinalCta } from './components/final-cta.js';
 import { createCatalogue } from './lib/product-catalogue.js';
 import { createCartStore } from './cart/cart-store.js';
 import { checkoutConfig } from './checkout/config.js';
@@ -20,10 +17,9 @@ import { createPaymentService } from './checkout/payment-service.js';
 import { createCheckoutStore } from './checkout/checkout-store.js';
 import { createHeader } from './components/header.js';
 import { createHero } from './components/hero.js';
-import { createSignConstructionSection } from './components/sign-construction.js';
+// Story section (template §1.2) replaces the Feature section.
+import { createWhyHandyman } from './components/why-handyman.js';
 import { language, t } from './lib/locale.js';
-import { createProductConfigurator } from './components/product-configurator.js';
-import { createProductSearch } from './components/product-search.js';
 import { createOrderSummary } from './components/order-summary.js';
 import { element } from './lib/dom.js';
 
@@ -86,20 +82,24 @@ async function start() {
     onEvent: (type, order) => window.dispatchEvent(new CustomEvent(`hyperion:${type}`, { detail: order })),
   });
   document.querySelector('.skip-link').textContent = t('Skip to order');
+  // index.html is in Vietnamese (the default); the English page swaps in its own title and description.
+  document.title = t('Lockout Tagout Equipment | Handyman');
+  document.querySelector('meta[name="description"]')?.setAttribute('content', t('Lockout tagout equipment by Handyman: safety padlocks, hasps, group lock boxes, valve, breaker and cable lockouts, kits, stations and tags. Order online.'));
   document.querySelector('#site-header').replaceWith(createHeader());
   const workflow = element('div', 'shopping-layout container');
   const shopping = element('div', 'shopping-main');
   shopping.append(createProductSearch(catalogue, cart, announce), createProductConfigurator(families, taxonomy, catalogue, mapping, cart, announce, checkout));
   const summary = createOrderSummary({ catalogue, cart, announce, checkout });
   workflow.append(shopping, summary.element);
-  document.querySelector('#main').replaceChildren(createHero(products), createSignConstructionSection(), workflow);
+  document.querySelector('#main').replaceChildren(createHero(products, taxonomy.groups.length), createWhyHandyman(), workflow, createFinalCta());
   document.querySelector('#main').after(createFooter());
 }
+installClearShortcut();
 
 start().catch(() => {
   const message = document.createElement('p');
   message.className = 'container startup-message';
-  message.textContent = 'The product catalogue could not be loaded. Reload this page to try again.';
+  message.textContent = t('The product catalogue could not be loaded. Reload this page to try again.');
   message.setAttribute('role', 'alert');
   document.querySelector('#main').replaceChildren(message);
 });

@@ -1,6 +1,7 @@
-export const language = new URLSearchParams(window.location.search).get('lang') === 'vi' ? 'vi' : 'en';
-document.documentElement.lang = language;
+// Vietnamese is this product page's default language (2026-12-02); English via ?lang=en.
+export const language = new URLSearchParams(window.location.search).get('lang') === 'en' ? 'en' : 'vi';
 import labels from '../data/labels-vi.js';
+document.documentElement.lang = language;
 const vi = {
   'Waiting for payment confirmation': 'Đang chờ xác nhận thanh toán',
   'Waiting for transfer confirmation': 'Đang chờ xác nhận chuyển khoản',
@@ -39,7 +40,7 @@ const vi = {
   'Merchandise subtotal': 'Tổng tiền hàng', 'Payment option': 'Lựa chọn thanh toán',
   'Amount due now': 'Số tiền cần thanh toán ngay',
   'Payment method': 'Phương thức thanh toán',
-  'ZaloPay': 'ZaloPay', 'Bank Transfer / VietQR': 'Chuyển khoản / VietQR', 'VietQR / Bank Transfer': 'VietQR / Chuyển khoản',
+  'ZaloPay': 'ZaloPay', 'ZaloPay Gateway': 'ZaloPay Gateway', 'Bank Transfer / VietQR': 'Chuyển khoản / VietQR', 'VietQR / Bank Transfer': 'VietQR / Chuyển khoản',
   'Configuration required': 'Cần cấu hình', 'Not configured': 'Chưa cấu hình',
   'Bank details require configuration': 'Cần cấu hình thông tin ngân hàng',
   'Payment service requires configuration': 'Cần cấu hình dịch vụ thanh toán',
@@ -121,7 +122,7 @@ const vi = {
   'Choose a product': 'Chọn sản phẩm', 'Choose a design': 'Chọn kiểu', 'Choose a size or option': 'Chọn kích cỡ / tùy chọn', 'Choose a pack': 'Chọn gói / kiểu chìa',
   'Select a product first': 'Vui lòng chọn sản phẩm trước', 'Select a size or option first': 'Vui lòng chọn kích cỡ / tùy chọn trước',
   'Filter these products': 'Lọc sản phẩm', 'Type a product name or code': 'Nhập tên hoặc mã sản phẩm',
-  'Product search / lookup': 'Tìm kiếm / tra cứu sản phẩm',
+  'Product search': 'Tìm kiếm sản phẩm',
   'Search by product code or name': 'Tìm theo mã hoặc tên sản phẩm',
   'Search product code or name — English/Vietnamese, partial search supported': 'Tìm mã hoặc tên sản phẩm — tiếng Anh/Việt, hỗ trợ tìm một phần',
   'Search code or product name': 'Tìm mã hoặc tên sản phẩm',
@@ -134,7 +135,6 @@ const vi = {
   'No matching products. Try another name or code.': 'Không có sản phẩm phù hợp. Vui lòng thử tên hoặc mã khác.',
   '{n} option': '{n} lựa chọn', '{n} options': '{n} lựa chọn',
   'Product code': 'Mã sản phẩm',
-  'Skip to order': 'Chuyển đến phần đặt hàng',
   // Counted strings: pick the key with tn(count, one, other); {n} is replaced by the count.
   '{n} product': '{n} mã sản phẩm', '{n} products': '{n} mã sản phẩm',
   '{n} unit': '{n} đơn vị', '{n} units': '{n} đơn vị',
@@ -146,8 +146,74 @@ const vi = {
   'Uses the details above. Company and tax code are required.': 'Hóa đơn dùng thông tin ở trên. Cần nhập tên công ty và mã số thuế.',
   'Enter a valid tax code': 'Nhập mã số thuế hợp lệ',
   'Enter a valid tax code (10 or 13 digits)': 'Nhập mã số thuế hợp lệ (10 hoặc 13 chữ số)',
+  // Lockout tagout page (calibration-gas template, 2026-12): hero, story section, wizard.
+  'LOCKOUT TAGOUT EQUIPMENT': 'Thiết bị lockout tagout cho bảo trì an toàn',
+  'SEARCH': 'TÌM KIẾM',
+  'Padlocks, hasps, valve, breaker and cable lockouts, kits, stations and tags to isolate energy and keep every maintenance job safe.': 'Khóa an toàn, móc khóa, thiết bị khóa van, aptomat và cáp, bộ kit, trạm và thẻ để cách ly năng lượng, giữ mọi công việc bảo trì an toàn.',
+  'products': 'sản phẩm', 'product categories': 'nhóm sản phẩm',
+  'Handyman lockout tagout in use': 'Lockout tagout Handyman khi sử dụng',
+  'WHY HANDYMAN': 'LOCKOUT TAGOUT HANDYMAN CÓ GÌ?', 'View specs': 'Xem catalogue',
+  'Every isolation point covered.': 'Phủ mọi điểm cách ly.',
+  'Locks always within reach.': 'Khóa luôn trong tầm tay.',
+  'Safe lockout, every shift.': 'An toàn trong mọi ca làm.',
+  'Universal valve lockout on a ball valve': 'Thiết bị khóa van đa năng trên van bi',
+  'Miniature circuit breaker lockout': 'Khóa aptomat mini',
+  'Cable lockout with insulated steel cable and handle': 'Khóa cáp thép bọc cách điện có tay cầm',
+  'Technician carrying a Handyman lockout tagout bag': 'Công nhân xách túi lockout tagout Handyman',
+  'Lockout tagout cabinet station with padlocks and tags': 'Trạm tủ lockout tagout có khóa và thẻ',
+  'Lockout tagout station with padlocks, hasps and tags': 'Trạm lockout tagout có khóa, móc khóa và thẻ',
+  'Worker placing a padlock on a lockout station': 'Công nhân gắn khóa lên trạm lockout',
+  'Two technicians locking out a compressor with padlocks and tags': 'Hai kỹ thuật viên khóa máy nén khí bằng khóa và thẻ',
+  'Permit control station with lock box': 'Trạm kiểm soát giấy phép có hộp khóa',
+  'Lockout tagout board station': 'Trạm bảng lockout tagout',
+  'Clear your cart and shipping details from this browser? This cannot be undone.': 'Xóa giỏ hàng và thông tin giao hàng khỏi trình duyệt này? Không thể hoàn tác.',
+  'Skip to order': 'Chuyển đến phần đặt hàng',
+  'Lockout Tagout Equipment | Handyman': 'Thiết bị lockout tagout | Handyman',
+  'Lockout tagout equipment by Handyman: safety padlocks, hasps, group lock boxes, valve, breaker and cable lockouts, kits, stations and tags. Order online.': 'Thiết bị lockout tagout Handyman: khóa an toàn, móc khóa, hộp khóa nhóm, thiết bị khóa van, aptomat, cáp, bộ kit, trạm và thẻ. Đặt hàng trực tuyến.',
+  'The product catalogue could not be loaded. Reload this page to try again.': 'Không thể tải danh mục sản phẩm. Vui lòng tải lại trang.',
+  // Step bar (components/purchase-stepper.js).
+  'Category': 'Danh mục', 'Product': 'Sản phẩm', 'Design': 'Kiểu', 'Size': 'Kích cỡ', 'Pack': 'Gói', 'Review': 'Kiểm tra', 'Shipping': 'Giao hàng', 'Payment': 'Thanh toán',
+  'Choose a product category': 'Chọn nhóm sản phẩm',
+  // Wording (2026-12-04 spec) for this page.
+  "ORDER": "CHỌN SẢN PHẨM",
+  "Contact sales": "CẦN HỖ TRỢ?",
+  "Contact & Shipping": "Thông tin giao hàng và xuất hóa đơn",
+  "Add to order": "THÊM VÀO GIỎ HÀNG",
+  "Added to order": "Đã thêm vào giỏ hàng",
+  "Order summary": "GIỎ HÀNG",
+  "Your selected items will appear here.": "Chưa có cấu hình nào trong giỏ hàng. Chọn một hỗn hợp khí để bắt đầu.",
+  "Estimated total": "Tạm tính",
+  "Pay now": "THANH TOÁN",
+  "View catalogue": "XEM CATALOGUE",
+  "Enter your shipping details and invoice information if required.": "Nhập thông tin giao hàng và xuất hóa đơn nếu cần.",
+  "Review your order and complete the online payment.": "Kiểm tra đơn hàng lần cuối và hoàn tất thanh toán trực tuyến.",
+  "REVIEW": "KIỂM TRA",
+  "PROCEED TO CHECKOUT": "TIẾN HÀNH THANH TOÁN",
+  "CONTINUE TO PAYMENT": "TIẾP TỤC THANH TOÁN",
+  "Purchase steps": "Các bước đặt hàng",
+  "Ready to order?": "Đã chọn được cấu hình?",
+  "Review the specifications, add the product to your cart and complete your online payment.": "Kiểm tra thông số, thêm vào giỏ hàng và hoàn tất thanh toán trực tuyến.",
+  "ORDER NOW": "ĐẶT HÀNG NGAY",
+  "Need a special configuration?": "Cần cấu hình đặc biệt?",
+  "Contact sales.": "Liên hệ sales.",
+  'NEXT': 'TIẾP TỤC', 'BACK': 'QUAY LẠI',
+  "Your selected items will appear here.": "Giỏ hàng đang trống. Chọn một sản phẩm để bắt đầu.",
 };
 Object.assign(vi, labels); // size / pack labels generated from the product data
-export const t = text => language === 'vi' ? (vi[text] ?? text) : text;
+// English relabels for keys whose wording changed (2026-12-04 spec) without renaming the key.
+const en = {
+  "ORDER": "PRODUCTS",
+  "Contact sales": "NEED SUPPORT?",
+  "Contact & Shipping": "Shipping and invoice details",
+  "Add to order": "ADD TO CART",
+  "Added to order": "Added to cart",
+  "Order summary": "CART",
+  "View specs": "View catalogue",
+  "Your selected items will appear here.": "Your cart is empty. Choose a product to get started.",
+  "Estimated total": "Subtotal",
+  "Pay now": "PAY NOW",
+  "Choose a product category": "Choose a product category",
+};
+export const t = text => language === 'vi' ? (vi[text] ?? text) : (en[text] ?? text);
 /** Translate a counted string: tn(3, '{n} unit', '{n} units') → "3 units" / "3 đơn vị". */
 export const tn = (count, one, other, key = count === 1 ? one : other) => t(key).replaceAll('{n}', String(count));

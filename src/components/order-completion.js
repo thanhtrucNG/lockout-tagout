@@ -23,18 +23,20 @@ export function createPaymentSummary(order, compact = false) {
 
 export function createOrderCompletion(checkout) {
   const root = element('div', 'order-completion');
-  function step(id, title, number, lockedText) {
+  function step(id, title, number, lockedText, description) {
     const fieldset = element('fieldset', 'configuration-step completion-step'); fieldset.id = id;
     const legend = element('legend');
     const counter = element('span', 'step-number', String(number));
     legend.append(counter, element('span', '', t(title)));
     const placeholder = element('p', 'locked-message', t(lockedText)); placeholder.id = `${id}-locked`;
     const content = element('div', 'completion-content');
-    fieldset.append(legend, placeholder, content); root.append(fieldset);
+    fieldset.append(legend);
+    if (description) fieldset.append(element('p', 'step-description', t(description)));
+    fieldset.append(placeholder, content); root.append(fieldset);
     return { fieldset, counter, placeholder, content };
   }
-  const shipping = step('contact-shipping', 'Contact & Shipping', 6, 'Add an item to your order first');
-  const payment = step('order-payment', 'Payment', 7, 'Complete Contact & Shipping first');
+  const shipping = step('contact-shipping', 'Contact & Shipping', 6, 'Add an item to your order first', 'Enter your shipping details and invoice information if required.');
+  const payment = step('order-payment', 'Payment', 7, 'Complete Contact & Shipping first', 'Review your order and complete the online payment.');
   const modal = createPaymentModal(checkout); root.append(modal.element);
   const form = element('div', 'shipping-fields');
   const inputs = new Map(), touched = new Set();
@@ -89,10 +91,8 @@ export function createOrderCompletion(checkout) {
 
   // Payment rows: radio · square app-style icon (assets/pay/) · name.
   const METHODS = [
-    { value: 'card', label: 'Card (Visa, Mastercard)', logo: 'card.png' },
-    { value: 'paypal', label: 'PayPal', logo: 'paypal.png' },
-    { value: 'zalopay', label: 'ZaloPay', logo: 'zalopay.png' },
-    { value: 'bank_transfer', label: 'Bank Transfer', logo: 'vietqr.png' },
+    // Only ZaloPay Gateway is offered (2026-12-04); card, PayPal and bank transfer removed from the page.
+    { value: 'zalopay', label: 'ZaloPay Gateway', logo: 'zalopay.png' },
   ];
   function choices(title, options, onSelect) {
     const group = element('fieldset', 'payment-choice-group payment-methods');

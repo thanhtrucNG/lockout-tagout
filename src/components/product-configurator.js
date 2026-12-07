@@ -7,6 +7,7 @@ import { createEditionPurchase } from './edition-purchase.js';
 import { createSizeMatrix } from './size-matrix.js';
 import { createOrderCompletion } from './order-completion.js';
 import { markNextLockedStep } from '../lib/locked-steps.js';
+import { createStepper } from './purchase-stepper.js';
 
 export function createProductConfigurator(families, taxonomy, catalogue, mapping, cart, announce, checkout) {
   const engine = createProgressiveFlow(families, catalogue, mapping);
@@ -19,13 +20,15 @@ export function createProductConfigurator(families, taxonomy, catalogue, mapping
   section.id = 'find-your-sign';
   section.setAttribute('aria-labelledby', 'configurator-title');
   const heading = element('div', 'configurator-heading');
-  const title = element('h2', '', t('FIND YOUR PRODUCT'));
+  const title = element('h2', '', t('ORDER'));
   title.id = 'configurator-title';
   const reset = element('button', 'configurator-reset', t('Reset selection'));
   reset.type = 'button';
   heading.append(title, reset);
-  const panel = element('fieldset', 'group-selector');
+  const panel = element('fieldset', 'group-selector configuration-step');
+  panel.dataset.field = 'customer_category_id';
   const legend = element('legend');
+  legend.tabIndex = -1;
   legend.append(element('span', 'step-number', '1'), element('span', '', t('Choose a product category')));
   const options = element('div', 'group-options');
   const buttons = new Map();
@@ -59,6 +62,7 @@ export function createProductConfigurator(families, taxonomy, catalogue, mapping
   const completion = createOrderCompletion(checkout);
   main.append(panel, status, downstream, completion.element);
   section.append(heading, main);
+  section.insertBefore(createStepper(section, main), main);   // one step at a time (template §16)
   const initial = new URLSearchParams(location.search).get('group');
   const savedSelections = readSavedSelections();
   const initialGroup = singleGroup ?? (taxonomy.groups.some(group => group.id === initial) ? initial
