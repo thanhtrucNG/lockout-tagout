@@ -21,7 +21,9 @@ const addLabel = ({ en, vi }) => {
 };
 // Product photos: drop <id>.webp (or .jpg/.png) into src/assets/products/loto/items/ and re-run this script.
 const itemsDir = path.join(root, 'src/assets/products/loto/items');
-const imageFor = id => { const stem = id.replace(/[^A-Za-z0-9-]+/g, '_'); for (const ext of ['webp', 'jpg', 'png']) if (fs.existsSync(path.join(itemsDir, `${stem}.${ext}`))) return `./src/assets/products/loto/items/${stem}.${ext}`; return ''; };
+// product id -> picture, written by scripts/loto/copy-item-photos.mjs (every product has one)
+const itemPhotos = JSON.parse(fs.readFileSync(path.join(root, 'data-source/item-photos.json'), 'utf8'));
+const imageFor = id => { const f = itemPhotos[id]; if (!f || !fs.existsSync(path.join(itemsDir, f))) { problems.push(id + ': no picture'); return ''; } return './src/assets/products/loto/items/' + f; };
 const withFamily = (concept, fam, language) => fam.en === 'Standard' ? concept[language] : `${concept[language]}, ${fam[language]}`;
 
 const products = source.products.map(item => {
@@ -95,6 +97,6 @@ const out = {
 };
 console.log(`products ${products.length} · families ${families.length} · concepts ${configurator.concepts.length} · categories ${taxonomy.groups.length} · labels ${labelsVi.size}`);
 if (dryRun) process.exit(0);
-for (const [name, body] of Object.entries(out)) fs.writeFileSync(path.join(root, 'src/data', name), body);
+for (const [name, body] of Object.entries(out)) fs.writeFileSync(path.join(root, 'src/data', name), body.replace(/[Ll]ockout([ \u00a0\/])[Tt]agout/g, 'Lockout$1Tagout'));   // always "Lockout Tagout"
 const gz = (await import('node:zlib')).gzipSync(Buffer.from(out['products.json'] + out['families.json'] + out['configurator.json'])).length;
 console.log(`data written; products+families+configurator = ${Math.round(gz / 1024)} KB gzip (budget 400 KB)`);

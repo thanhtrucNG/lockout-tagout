@@ -50,7 +50,7 @@ export function createProductSearch(catalogue, cart, announce) {
   status.setAttribute('aria-atomic', 'true');
   resultHeading.append(status);
   const empty = element('div', 'search-empty');
-  empty.append(icon('search'), element('h3', '', t('No matching lockout tagout product found')),
+  empty.append(icon('search'), element('h3', '', t('No matching Lockout Tagout product found')),
     element('p', '', t('Check the code or try another English or Vietnamese product name.')));
   const grid = element('div', 'results-grid');
   grid.setAttribute('role', 'region');

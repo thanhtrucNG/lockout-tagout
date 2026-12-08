@@ -11,8 +11,9 @@ const INTERNAL_SHIPPING_FIELDS = ['countryCode', 'cityProvinceCode', 'cityProvin
 // `amountOption: 'full'` so the payment service receives the same order shape as before.
 export const AMOUNT_OPTION = 'full';
 export const PAYMENT_METHODS = ['card', 'paypal', 'zalopay', 'bank_transfer'];
-// PayPal cannot charge in VND, so it is offered on the USD (English) page only.
-const METHOD_CURRENCIES = { paypal: ['USD'] };
+// PayPal cannot charge in VND. It is offered on both pages; on the VND page the order carries `payment.charge`, the same
+// products at their US dollar prices, which is what PayPal must charge.
+const METHOD_CURRENCIES = {};
 export const methodOffered = (method, currency) => METHOD_CURRENCIES[method]?.includes(currency) ?? true;
 const cleanFields = (value, fields) => Object.fromEntries(fields.map(key => [key, typeof value?.[key] === 'string' ? value[key].slice(0, 500) : '']));
 
@@ -67,6 +68,8 @@ export function buildOrderDraft(items, fields, currency, session = {}) {
     unitPrice: item.prices[currency], lineSubtotal: Math.round(item.prices[currency] * factor) * item.quantity / factor,
   }));
   const merchandiseSubtotal = orderItems.reduce((sum, item) => sum + Math.round(item.lineSubtotal * factor), 0) / factor;
+  const usdTotal = items.reduce((sum, item) => sum + Math.round(item.prices.USD * 100) * item.quantity, 0) / 100;
+  const charge = fields.method === 'paypal' && currency !== 'USD' ? { currency: 'USD', amount: usdTotal } : null;
   return {
     orderId: session.orderId ?? null, currency, items: orderItems,
     // The tax code is sent only with an invoice request (it stays in the form if the box is unticked).
@@ -76,6 +79,7 @@ export function buildOrderDraft(items, fields, currency, session = {}) {
     merchandiseSubtotal,
     payment: {
       amountOption: AMOUNT_OPTION, amountDueNow: merchandiseSubtotal,
+      ...(charge ? { charge } : {}),
       method: fields.method, status: session.status ?? 'idle',
       transactionId: session.transactionId ?? null, amountPaid: session.amountPaid ?? null,
     },

@@ -48,7 +48,7 @@ export function createCartStore(catalogue, storage, language = 'en') {
     isPersistent: () => persistent,
     add(productOrId, quantity = 1) {
       const id = typeof productOrId === 'string' ? productOrId : productOrId?.id;
-      if (!catalogue.getById(id)) throw new Error('This product is not in the lockout tagout catalogue.');
+      if (!catalogue.getById(id)) throw new Error('This product is not in the Lockout Tagout catalogue.');
       if (!validQuantity(quantity)) throw new Error('Enter a whole-number quantity of at least 1.');
       const next = (lines.get(id) || 0) + quantity;
       const total = [...lines.values()].reduce((sum, q) => sum + q, 0) + quantity;

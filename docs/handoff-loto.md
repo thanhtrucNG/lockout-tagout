@@ -89,3 +89,12 @@ Same theme and layout as `calibration-gas` (read-only reference): Inter + Oswald
 - **Prices:** 227 from the book, 778 estimated (list in `docs/price-estimates-loto.csv`); the site shows list x 0.9.
 - **Photos:** hero + story tiles from `LOTO/LOTO image for catalogue` (`../lockout-tagout-catalogue/scripts/9-site-images.mjs`); 225 products have their own photo (user files + Odoo thumbnails), the rest show "Image unavailable". Brady photos are NOT used on the site.
 - **Open:** hero and story photos show third-party marks in places (Brady tags, Quincy compressor); slogan pictures not supplied; Vietnamese copy needs review.
+
+## Thumbnails for every product (8 Dec)
+Supersedes the earlier note "Brady photos are NOT used on the site": on the user request that no product has a blank thumbnail, 627 products now show a third-party catalogue picture as a stand-in, 153 show our photo of a sister product, 225 their own. List per product: `docs/product-photos-loto.csv`. Rebuild: `scripts/loto/copy-item-photos.mjs`, then `scripts/build-loto-data.mjs`.
+
+## Sharper pictures (8 Dec)
+`../lockout-tagout-catalogue/scripts/1c-gs-photos.mjs` cuts 46 GS-range pictures from the Globalite catalogues (run after 1b, then copy-item-photos.mjs and build-loto-data.mjs). The Brady PDF images are only 80-200 px at source, so those stay soft until better originals are supplied.
+
+## Product pictures replaced from the web (8 Dec, user authorised)
+Build order in `../lockout-tagout-catalogue`: 1b, 1c, 1d (Globalite site, saved by 9a/9b), 1e (BOZZYS pictures + drawn tags/signs); then copy-item-photos.mjs and build-loto-data.mjs here. Counts: Globalite 629, BOZZYS 128, drawn 85, Globalite PDF 41, own 34, Brady catalogue 88. Some colours are recoloured from the red picture. 60 products still have a low-resolution picture: `../LOTO/LOTO_Photos_still_needed.csv`. The PDF catalogue has not been rebuilt with these pictures. Permission to publish BOZZYS pictures has not been obtained.

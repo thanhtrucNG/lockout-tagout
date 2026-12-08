@@ -4,7 +4,7 @@ import { scrollToElement } from '../lib/scroll.js';
 
 // Horizontal step wizard (calibration-gas template, spec 2026-12-04). The bar mirrors the data-state ("current" /
 // "complete" / "locked") each step's fieldset already carries, and only ONE step is shown at a time below it.
-// Lockout tagout differs from calibration gas in one respect: the product steps depend on the chosen product (a
+// Lockout Tagout differs from calibration gas in one respect: the product steps depend on the chosen product (a
 // design, size or pack step is skipped when there is nothing to choose), so the bar is rebuilt from the steps that
 // are currently visible instead of using a fixed list.
 const SHOW_EVENT = 'purchase:show-step';

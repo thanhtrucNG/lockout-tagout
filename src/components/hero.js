@@ -1,38 +1,11 @@
 import { element, icon } from '../lib/dom.js';
-import { language, t } from '../lib/locale.js';
+import { t } from '../lib/locale.js';
 import { productProfile } from '../lib/product-profile.js';
 import { scrollToElement } from '../lib/scroll.js';
 
-// Hero (template §1.1, calibration-gas layout): eyebrow, headline, one intro paragraph, two buttons and two facts.
+// Hero (template §1.1, calibration-gas layout): eyebrow, headline, one intro paragraph and two buttons.
 // The hero photo is optional until supplied; without it the designed navy motif stays (see marine-theme.css).
-const FACT_ICONS = {
-  valve: '<path d="M9 4h6M12 4v4"/><rect x="8.5" y="8" width="7" height="5" rx="1"/><path d="M3 11.5h5.5M15.5 11.5H21M3 9v5M21 9v5M12 13v3"/><circle cx="12" cy="18" r="2"/>',
-  shield: '<path d="M12 2.8 5.4 5.3v5.1c0 4.6 2.8 8.6 6.6 10.8 3.8-2.2 6.6-6.2 6.6-10.8V5.3L12 2.8Z"/><path d="m9 12 2.2 2.2L15.5 10"/>',
-};
-
-function factIcon(name) {
-  const box = element('span', 'hero-fact-icon');
-  box.setAttribute('aria-hidden', 'true');
-  box.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${FACT_ICONS[name]}</svg>`;
-  return box;
-}
-
-// Counts come from the product data: products rounded down to hundreds ("1,000+"), categories as they are.
-export const productCountLabel = products => `${(Math.floor(products.length / 100) * 100).toLocaleString(language === 'vi' ? 'vi-VN' : 'en-US')}+`;
-
-function createFacts(products, categoryCount) {
-  const list = element('ul', 'hero-facts');
-  for (const [name, value] of [['valve', `${productCountLabel(products)} ${t('products')}`], ['shield', `${categoryCount} ${t('product categories')}`]]) {
-    const item = element('li', 'hero-fact');
-    const text = element('span', 'hero-fact-text');
-    text.append(element('strong', 'hero-fact-value', value));
-    item.append(factIcon(name), text);
-    list.append(item);
-  }
-  return list;
-}
-
-export function createHero(products = [], categoryCount = 11) {
+export function createHero() {
   const hero = element('section', 'hero');
   hero.setAttribute('aria-labelledby', 'hero-title');
   const probe = new Image();
@@ -53,7 +26,7 @@ export function createHero(products = [], categoryCount = 11) {
   const copy = element('div', 'hero-copy');
   const eyebrow = element('p', 'eyebrow');
   eyebrow.append(`${productProfile.brand} `, element('span', 'eyebrow-accent', 'BY HANDYMAN'));
-  const title = element('h1', '', t('LOCKOUT TAGOUT EQUIPMENT'));
+  const title = element('h1', '', t('Lockout Tagout for safe maintenance'));
   title.id = 'hero-title';
   const intro = element('p', 'hero-intro', t('Padlocks, hasps, valve, breaker and cable lockouts, kits, stations and tags to isolate energy and keep every maintenance job safe.'));
 
@@ -74,7 +47,7 @@ export function createHero(products = [], categoryCount = 11) {
   catalogue.target = '_blank';
   catalogue.rel = 'noopener';
   actions.append(order, catalogue);
-  copy.append(eyebrow, title, intro, actions, createFacts(products, categoryCount));
+  copy.append(eyebrow, title, intro, actions);   // the facts strip was removed (8 Dec)
   inner.append(copy);
   hero.append(inner);
   return hero;

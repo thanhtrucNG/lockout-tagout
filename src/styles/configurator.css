@@ -28,5 +28,4 @@
   .group-selector legend { font-size: var(--text-base); }
 }
 
-/* A lone last category spans the row; with an even number of categories every row holds two. */
-.group-option:last-child:nth-child(odd) { grid-column: 1 / -1; }
+/* a lone last category keeps the width of the others (user, 8 Dec; replaces the template's full-row rule) */

@@ -60,7 +60,7 @@ export function createSignConstructionSection() {
   // One feature visual (template §4.2). Until the file exists the standard "Image unavailable" box shows.
   const visualColumn = element('div', 'sign-construction-visual-column');
   const visualPanel = element('figure', 'sign-construction-visual-panel');
-  const alt = t('Handyman lockout tagout padlocks, valve and breaker lockout devices');
+  const alt = t('Handyman Lockout Tagout padlocks, valve and breaker lockout devices');
   visualPanel.append(productImage({ image_url: productProfile.featureVisual, display_name_en: alt, display_name_vi: alt }, { eager: true }));
   visualColumn.append(visualPanel);
 

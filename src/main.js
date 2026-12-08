@@ -83,15 +83,15 @@ async function start() {
   });
   document.querySelector('.skip-link').textContent = t('Skip to order');
   // index.html is in Vietnamese (the default); the English page swaps in its own title and description.
-  document.title = t('Lockout Tagout Equipment | Handyman');
-  document.querySelector('meta[name="description"]')?.setAttribute('content', t('Lockout tagout equipment by Handyman: safety padlocks, hasps, group lock boxes, valve, breaker and cable lockouts, kits, stations and tags. Order online.'));
+  document.title = t('Lockout Tagout | Handyman');
+  document.querySelector('meta[name="description"]')?.setAttribute('content', t('Lockout Tagout by Handyman: safety padlocks, hasps, group lock boxes, valve, breaker and cable lockouts, kits, stations and tags. Order online.'));
   document.querySelector('#site-header').replaceWith(createHeader());
   const workflow = element('div', 'shopping-layout container');
   const shopping = element('div', 'shopping-main');
   shopping.append(createProductSearch(catalogue, cart, announce), createProductConfigurator(families, taxonomy, catalogue, mapping, cart, announce, checkout));
   const summary = createOrderSummary({ catalogue, cart, announce, checkout });
   workflow.append(shopping, summary.element);
-  document.querySelector('#main').replaceChildren(createHero(products, taxonomy.groups.length), createWhyHandyman(), workflow, createFinalCta());
+  document.querySelector('#main').replaceChildren(createHero(), createWhyHandyman(), workflow, createFinalCta());
   document.querySelector('#main').after(createFooter());
 }
 installClearShortcut();

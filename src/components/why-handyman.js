@@ -12,20 +12,20 @@ import { productProfile } from '../lib/product-profile.js';
 // and its slogan layer appears; tiles without one show the photo only.
 // Order: photos 2 and 8 were swapped (set 1 ↔ set 3) so no photo is trimmed more than 2% (rule: ≤ 15%).
 const STORY = [
-  { sentence: 'Every isolation point covered.', tiles: [
+  { sentence: 'Every industry has machines that must be isolated before work starts.', tiles: [
     { photo: 'valve-lockout.webp', width: 1680, height: 1200, alt: 'Universal valve lockout on a ball valve' },
     { photo: 'breaker-lockout.webp', width: 758, height: 523, alt: 'Miniature circuit breaker lockout' },
     { photo: 'cable-lockout.webp', width: 1380, height: 1200, alt: 'Cable lockout with insulated steel cable and handle' },
   ] },
-  { sentence: 'Locks always within reach.', tiles: [
-    { photo: 'carry-bag.webp', width: 1200, height: 800, alt: 'Technician carrying a Handyman lockout tagout bag' },
-    { photo: 'cabinet-station.webp', width: 1800, height: 1200, alt: 'Lockout tagout cabinet station with padlocks and tags' },
+  { sentence: 'Handyman makes the full range of Lockout Tagout accessories, including custom designs.', tiles: [
+    { photo: 'carry-bag.webp', width: 1200, height: 800, alt: 'Technician carrying a Handyman Lockout Tagout bag' },
+    { photo: 'cabinet-station.webp', width: 1800, height: 1200, alt: 'Lockout Tagout cabinet station with padlocks and tags' },
     { photo: 'permit-station.webp', width: 900, height: 900, alt: 'Permit control station with lock box' },
   ] },
-  { sentence: 'Safe lockout, every shift.', tiles: [
+  { sentence: 'Locks within reach, safe on every shift.', tiles: [
     { photo: 'compressor-lockout.webp', width: 1200, height: 900, alt: 'Two technicians locking out a compressor with padlocks and tags' },
-    { photo: 'board-station.webp', width: 1200, height: 800, alt: 'Lockout tagout board station' },
-    { photo: 'group-lockbox-station.webp', width: 785, height: 673, alt: 'Lockout tagout station with padlocks, hasps and tags' },
+    { photo: 'board-station.webp', width: 1200, height: 800, alt: 'Lockout Tagout board station' },
+    { photo: 'group-lockbox-station.webp', width: 785, height: 673, alt: 'Lockout Tagout station with padlocks, hasps and tags' },
   ] },
 ];
 const DRAG_THRESHOLD = 6;
@@ -104,7 +104,6 @@ export function createWhyHandyman() {
     });
     // One flowing paragraph (2026-12-02, at the business's request): no forced break before sentence 3.
     text.append(phrase, document.createTextNode(' '));
-    if (index === 1) { const br = element('br', 'story-break'); text.append(br); }   // template §1.2 B: sentences 1 + 2 on line 1, sentence 3 on line 2
     return phrase;
   });
 

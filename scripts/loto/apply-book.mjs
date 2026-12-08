@@ -27,6 +27,9 @@ const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, 
 const median = list => { const s = [...list].sort((a, b) => a - b); return s.length ? s[Math.floor(s.length / 2)] : 0; };
 const roundPrice = v => v >= 1e6 ? Math.round(v / 10000) * 10000 : Math.round(v / 1000) * 1000;
 
+const sizeFile = path.join(root, 'data-source/sizes.csv');
+const cells = line => [...line.matchAll(/("(?:[^"]|"")*"|[^,]*)(,|$)/g)].map(m => m[1].replace(/^"|"$/g, '').replace(/""/g, '"'));
+const sizes = new Map(fs.readFileSync(sizeFile, 'utf8').split(/\r?\n/).slice(1).filter(Boolean).map(cells).filter(c => c[3]).map(c => [c[1], { en: c[3], vi: c[4] || c[3] }]));
 const concepts = [], products = [], problems = [];
 const oldConcepts = new Map(old.concepts.map(c => [c.id, c]));
 for (const cat of en.categories) {
@@ -53,6 +56,14 @@ for (const cat of en.categories) {
           dim: { en: 'Standard', vi: 'Tiêu chuẩn' }, ed: { en: 'Single', vi: 'Chiếc lẻ' }, qty: 1, price_vnd: 0, name_en: r.nameEn, name_vi: `Handyman ${designVi}` };
       }
       item.pub = r.pub;
+      // a size word never stands alone: add the measurement from data-source/sizes.csv (to the size option, or to the design name)
+      const size = sizes.get(r.pub);
+      if (size && !item.sized) {
+        item.sized = true;
+        if (item.dim.en !== 'Standard') item.dim = { en: `${item.dim.en} · ${size.en}`, vi: `${item.dim.vi} · ${size.vi}` };
+        else item.fam = { en: item.fam.en === 'Standard' ? size.en : `${item.fam.en} (${size.en})`, vi: item.fam.en === 'Standard' ? size.vi : `${item.fam.vi} (${size.vi})` };
+        if (item.name_en) { item.name_en = `${item.name_en} (${size.en})`; item.name_vi = `${item.name_vi} (${size.vi})`; }
+      }
       if (sales > 0) { const w = worked.get(r.pub); item.price_vnd = sales; item.price_basis = w ? `priced book: ${w['Basis / note'] ?? ''} (${w.Confidence ?? ''})` : 'Odoo sales price (priced book)'; item.price_estimate = Boolean(w); }
       if (item.price_vnd > 0) typePrices.push(item.price_vnd);
       return item;

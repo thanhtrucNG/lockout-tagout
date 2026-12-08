@@ -20,7 +20,10 @@ export function createFinalCta() {
   });
   const sales = element('p', 'final-cta-sales');
   const link = element('a', '', t('Contact sales.'));
-  link.href = '#contact';
+  // Opens a WhatsApp chat with sales (8 Dec).
+  link.href = 'https://wa.me/84347099905';
+  link.target = '_blank';
+  link.rel = 'noopener';
   sales.append(`${t('Need a special configuration?')} `, link);
   // Heading, text and ORDER NOW button removed 2026-12-04 at the business's request; only the sales line stays.
   inner.append(sales);
