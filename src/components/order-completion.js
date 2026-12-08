@@ -1,3 +1,4 @@
+import { imageURL } from '../lib/image-host.js';
 import { element } from '../lib/dom.js';
 import { markNextLockedStep } from '../lib/locked-steps.js';
 import { language, t } from '../lib/locale.js';
@@ -107,7 +108,7 @@ export function createOrderCompletion(checkout) {
       const radio = element('span', 'payment-method-indicator'); radio.setAttribute('aria-hidden', 'true');
       const tile = element('span', `payment-method-logo payment-method-logo-${value}`);
       tile.setAttribute('aria-hidden', 'true'); // the row's name already says the brand
-      const image = element('img'); image.src = `${'./'}assets/pay/${logo}`; image.alt = ''; image.width = 48; image.height = 48; tile.append(image);
+      const image = element('img'); image.src = imageURL(`assets/pay/${logo}`); image.alt = ''; image.width = 48; image.height = 48; tile.append(image);
       const copy = element('span', 'payment-choice-copy');
       const availability = element('span', 'method-availability'); availability.id = `availability-${value}`;
       copy.append(element('strong', 'payment-choice-title', t(label)), availability);

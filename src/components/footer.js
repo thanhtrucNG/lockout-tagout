@@ -1,3 +1,4 @@
+import { imageURL } from '../lib/image-host.js';
 import { element } from '../lib/dom.js';
 import { t } from '../lib/locale.js';
 import { corporate } from '../data/corporate.js';
@@ -17,7 +18,7 @@ function contactLink(label, href, iconName) {
   if (href.startsWith('https:')) { link.target = '_blank'; link.rel = 'noopener'; }
   if (iconName === 'zalo') {
     const image = element('img', 'footer-link-icon');
-    image.src = './assets/icons/zalo.png';
+    image.src = imageURL('assets/icons/zalo.png');
     image.alt = '';
     image.width = 24;
     image.height = 24;
@@ -48,7 +49,7 @@ export function createFooter() {
   badge.target = '_blank';
   badge.rel = 'noopener';
   const badgeImage = element('img');
-  badgeImage.src = './assets/badges/bo-cong-thuong-da-thong-bao.png';
+  badgeImage.src = imageURL('assets/badges/bo-cong-thuong-da-thong-bao.png');
   badgeImage.alt = 'Đã thông báo Bộ Công Thương';
   badgeImage.width = 690;
   badgeImage.height = 261;

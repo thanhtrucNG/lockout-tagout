@@ -98,3 +98,15 @@ Supersedes the earlier note "Brady photos are NOT used on the site": on the user
 
 ## Product pictures replaced from the web (8 Dec, user authorised)
 Build order in `../lockout-tagout-catalogue`: 1b, 1c, 1d (Globalite site, saved by 9a/9b), 1e (BOZZYS pictures + drawn tags/signs); then copy-item-photos.mjs and build-loto-data.mjs here. Counts: Globalite 629, BOZZYS 128, drawn 85, Globalite PDF 41, own 34, Brady catalogue 88. Some colours are recoloured from the red picture. 60 products still have a low-resolution picture: `../LOTO/LOTO_Photos_still_needed.csv`. The PDF catalogue has not been rebuilt with these pictures. Permission to publish BOZZYS pictures has not been obtained.
+
+## Pictures load from GitHub raw
+- All site pictures now load from `raw.githubusercontent.com/thanhtrucNG/lockout-tagout/main/` (setting: `data-source/image-host.json`). Fonts and catalogue PDFs stay with the site.
+- A new or changed picture shows only after it is committed and pushed (GitHub caches for about 5 minutes).
+- Move to another host or back: `node scripts/set-image-host.mjs <https address>` or `--local`. The host needs the same `assets/` and `src/assets/` folders.
+- Keep the picture files in the repository: the links point at them. If the repository is made private, the pictures stop loading.
+
+## Picture files live outside the project
+- The 822 picture files were moved to `../lockout-tagout-images` (same folders). `assets/ico` stays.
+- Git keeps them in the repository (skip-worktree), so committing does not delete them from GitHub.
+- New or changed pictures: `node scripts/pictures.mjs back`, commit and push, then `node scripts/pictures.mjs out`.
+- A fresh clone has all pictures; run `out` there to move them again.

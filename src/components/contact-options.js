@@ -1,3 +1,4 @@
+import { imageURL } from '../lib/image-host.js';
 import { element } from '../lib/dom.js';
 import { t } from '../lib/locale.js';
 import { corporate } from '../data/corporate.js';
@@ -14,7 +15,7 @@ export function contactOptionLinks(baseURL = './') {
     link.href = option.href;
     if (option.external) { link.target = '_blank'; link.rel = 'noopener'; }
     const icon = element('img', 'contact-option-icon');
-    icon.src = `${baseURL}assets/icons/${option.icon}`; icon.alt = ''; icon.width = 40; icon.height = 40;
+    icon.src = imageURL(`assets/icons/${option.icon}`); icon.alt = ''; icon.width = 40; icon.height = 40;
     const copy = element('span', 'contact-option-copy');
     copy.append(element('strong', '', option.title), element('span', '', option.detail));
     link.append(icon, copy);

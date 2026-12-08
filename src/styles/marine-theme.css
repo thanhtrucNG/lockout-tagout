@@ -50,7 +50,7 @@ h1, h2, h3 { color: var(--hyperion-navy-950); }
   background-color: #eef8ff;
   background-image:
     linear-gradient(rgba(255,255,255,.12), rgba(255,255,255,.12)),
-    url('../assets/theme/theme-header-sky.png');
+    url('https://raw.githubusercontent.com/thanhtrucNG/lockout-tagout/main/src/assets/theme/theme-header-sky.png');
   background-size: cover;
   background-position: center;
   border-bottom: 2px solid var(--hyperion-red);
@@ -112,7 +112,7 @@ h1, h2, h3 { color: var(--hyperion-navy-950); }
   background-color: var(--hyperion-navy-950);
   background-image:
     linear-gradient(90deg, rgba(4,33,53,.86) 0%, rgba(4,33,53,.70) 38%, rgba(4,33,53,.30) 68%, rgba(4,33,53,.08) 100%),
-    url('../assets/products/loto/hero-motif.svg');
+    url('https://raw.githubusercontent.com/thanhtrucNG/lockout-tagout/main/src/assets/products/loto/hero-motif.svg');
   background-size: cover;
   background-position: center;
 }
@@ -135,7 +135,7 @@ h1, h2, h3 { color: var(--hyperion-navy-950); }
   .hero {
     background-image:
       linear-gradient(180deg, rgba(4,33,53,.84) 0%, rgba(4,33,53,.74) 100%),
-      url('../assets/products/loto/hero-motif.svg');
+      url('https://raw.githubusercontent.com/thanhtrucNG/lockout-tagout/main/src/assets/products/loto/hero-motif.svg');
   }
 }
 
@@ -355,7 +355,7 @@ h1, h2, h3 { color: var(--hyperion-navy-950); }
   background-color: var(--hyperion-navy-950);
   background-image:
     linear-gradient(rgba(4,37,60,.34), rgba(4,37,60,.25)),
-    url('../assets/theme/theme-summary-ocean.png');
+    url('https://raw.githubusercontent.com/thanhtrucNG/lockout-tagout/main/src/assets/theme/theme-summary-ocean.png');
   background-size: cover;
   background-position: center bottom;
   box-shadow: 0 18px 38px rgb(7 39 62 / 18%);
@@ -364,7 +364,7 @@ h1, h2, h3 { color: var(--hyperion-navy-950); }
   .summary-shell:has(.order-row:nth-child(4)) {
     background-image:
       linear-gradient(rgba(4,37,60,.32), rgba(4,37,60,.22)),
-      url('../assets/theme/theme-summary-ocean-tall.png');
+      url('https://raw.githubusercontent.com/thanhtrucNG/lockout-tagout/main/src/assets/theme/theme-summary-ocean-tall.png');
   }
 }
 .summary-header h3,
@@ -427,7 +427,7 @@ h1, h2, h3 { color: var(--hyperion-navy-950); }
       rgba(3,35,56,.78) 55%,
       rgba(3,35,56,.70) 100%
     ),
-    url('../assets/theme/theme-footer-ocean.png');
+    url('https://raw.githubusercontent.com/thanhtrucNG/lockout-tagout/main/src/assets/theme/theme-footer-ocean.png');
   background-size: cover;
   /* The band shows a thin slice of a 3:1 photo: 70% down puts the wave crests in view (the middle is sky). */
   background-position: 30% 70%;
@@ -437,7 +437,7 @@ h1, h2, h3 { color: var(--hyperion-navy-950); }
 @media (max-width: 1023.98px) {
   .header-nav-links {
     background-color: rgba(255,255,255,.97);
-    background-image: linear-gradient(rgba(255,255,255,.12), rgba(255,255,255,.12)), url('../assets/theme/theme-header-sky.png');
+    background-image: linear-gradient(rgba(255,255,255,.12), rgba(255,255,255,.12)), url('https://raw.githubusercontent.com/thanhtrucNG/lockout-tagout/main/src/assets/theme/theme-header-sky.png');
     background-size: cover;
     border-color: var(--hyperion-border);
   }
@@ -447,7 +447,7 @@ h1, h2, h3 { color: var(--hyperion-navy-950); }
   .summary-shell {
     background-image:
       linear-gradient(rgba(4,37,60,.34), rgba(4,37,60,.25)),
-      url('../assets/theme/theme-summary-ocean-tall.png');
+      url('https://raw.githubusercontent.com/thanhtrucNG/lockout-tagout/main/src/assets/theme/theme-summary-ocean-tall.png');
   }
 }
 

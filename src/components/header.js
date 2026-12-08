@@ -1,3 +1,4 @@
+import { imageURL } from '../lib/image-host.js';
 import { element } from '../lib/dom.js';
 import { language, t } from '../lib/locale.js';
 import { createContactSales } from './contact-options.js';
@@ -17,7 +18,7 @@ export function createHeader() {
   brand.setAttribute('aria-label', t('Handyman home'));
 
   const logo = element('img', 'brand-logo');
-  logo.src = `${baseURL}assets/handyman-logo.png`;
+  logo.src = imageURL('assets/handyman-logo.png');
   logo.alt = 'Handyman — Where jobs get done';
   logo.width = 584;
   logo.height = 143;

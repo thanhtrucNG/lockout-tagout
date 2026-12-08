@@ -1,3 +1,4 @@
+import { imageURL } from './image-host.js';
 import { language, t } from './locale.js';
 
 // Product-specific facts for this landing page. Shared components read these instead of hard-coding a brand.
@@ -7,8 +8,8 @@ export const productProfile = Object.freeze({
   brand: 'LOCKOUT TAGOUT',
   catalogueURL: `assets/lockout-tagout-catalogue-${language}.pdf`,
   catalogueFile: `Handyman-Lockout-Tagout-Catalogue-${language}.pdf`,
-  heroPhoto: './src/assets/products/loto/hero.webp',
-  featureVisual: './src/assets/products/loto/feature-visual.webp',
+  heroPhoto: imageURL('src/assets/products/loto/hero.webp'),
+  featureVisual: imageURL('src/assets/products/loto/feature-visual.webp'),
 });
 
 /** Size / option line shown under a product name, e.g. "2.5–5 in." */

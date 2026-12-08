@@ -46,7 +46,8 @@ function pick(pub) {
   return [null, 'none'];
 }
 
-const dir = path.join(root, 'src/assets/products/loto/items');
+const store = path.resolve(root, '..', 'lockout-tagout-images');   // see scripts/pictures.mjs
+const dir = path.join(fs.existsSync(store) ? store : root, 'src/assets/products/loto/items');
 fs.mkdirSync(dir, { recursive: true });
 const map = {}, report = ['Public Reference,Name,Picture,Source'], count = {};
 for (const product of source.products) {

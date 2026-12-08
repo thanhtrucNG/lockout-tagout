@@ -1,3 +1,4 @@
+import { imageURL } from '../lib/image-host.js';
 import { element } from '../lib/dom.js';
 import { t } from '../lib/locale.js';
 import { productProfile } from '../lib/product-profile.js';
@@ -36,7 +37,7 @@ const easeInOut = p => (1 - Math.cos(Math.PI * p)) / 2; // ease-in-out sine: sof
 
 function tileImage(className, file, alt, width, height) {
   const image = element('img', className);
-  image.src = `./src/assets/products/loto/why/${file}`;
+  image.src = imageURL(`src/assets/products/loto/why/${file}`);
   image.alt = alt;
   image.width = width;
   image.height = height;

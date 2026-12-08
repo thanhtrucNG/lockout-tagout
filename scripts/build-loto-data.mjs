@@ -20,10 +20,13 @@ const addLabel = ({ en, vi }) => {
   labelsVi.set(en, vi);
 };
 // Product photos: drop <id>.webp (or .jpg/.png) into src/assets/products/loto/items/ and re-run this script.
-const itemsDir = path.join(root, 'src/assets/products/loto/items');
+// Pictures live in ../lockout-tagout-images once moved out (scripts/pictures.mjs).
+const store = path.resolve(root, '..', 'lockout-tagout-images');
+const itemsDir = path.join(fs.existsSync(store) ? store : root, 'src/assets/products/loto/items');
 // product id -> picture, written by scripts/loto/copy-item-photos.mjs (every product has one)
 const itemPhotos = JSON.parse(fs.readFileSync(path.join(root, 'data-source/item-photos.json'), 'utf8'));
-const imageFor = id => { const f = itemPhotos[id]; if (!f || !fs.existsSync(path.join(itemsDir, f))) { problems.push(id + ': no picture'); return ''; } return './src/assets/products/loto/items/' + f; };
+const imageHost = JSON.parse(fs.readFileSync(path.join(root, 'data-source/image-host.json'), 'utf8')).base || './';
+const imageFor = id => { const f = itemPhotos[id]; if (!f || !fs.existsSync(path.join(itemsDir, f))) { problems.push(id + ': no picture'); return ''; } return imageHost + 'src/assets/products/loto/items/' + f; };
 const withFamily = (concept, fam, language) => fam.en === 'Standard' ? concept[language] : `${concept[language]}, ${fam[language]}`;
 
 const products = source.products.map(item => {
