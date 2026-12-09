@@ -114,3 +114,10 @@ Build order in `../lockout-tagout-catalogue`: 1b, 1c, 1d (Globalite site, saved 
 ## Cleanup
 - Unused code, one-off scripts, old docs, tmp/ and 467 unused product pictures were moved to ../lockout-tagout-removed (not deleted).
 - tests/product-search.test.mjs still expects old product ids (3 of 10 fail).
+
+## Design step thumbnails
+- Design choices always show picture cards. 34 of the 81 products with a design step use one photo for every design; separate photos per design/colour are still needed.
+
+## Our own drawings
+- `scripts/loto/drawings/*.svg` are original drawings; `render.mjs <folder>` makes 500 x 500 JPGs. `data-source/photo-overrides.json` ({productId: file}) picks them over the automatic photo.
+- First one: red push-button cover for LOTO-SGA-003 to 006 (the clear-cover photo was misleading for "Red cover").

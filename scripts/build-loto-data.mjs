@@ -26,7 +26,10 @@ const itemsDir = path.join(fs.existsSync(store) ? store : root, 'src/assets/prod
 // product id -> picture, written by scripts/loto/copy-item-photos.mjs (every product has one)
 const itemPhotos = JSON.parse(fs.readFileSync(path.join(root, 'data-source/item-photos.json'), 'utf8'));
 const imageHost = JSON.parse(fs.readFileSync(path.join(root, 'data-source/image-host.json'), 'utf8')).base || './';
-const imageFor = id => { const f = itemPhotos[id]; if (!f || !fs.existsSync(path.join(itemsDir, f))) { problems.push(id + ': no picture'); return ''; } return imageHost + 'src/assets/products/loto/items/' + f; };
+// Hand-picked pictures (e.g. our own drawings) win over the automatic choice: { productId: file in items/ }.
+const overrideFile = path.join(root, 'data-source/photo-overrides.json');
+const overrides = fs.existsSync(overrideFile) ? JSON.parse(fs.readFileSync(overrideFile, 'utf8')) : {};
+const imageFor = id => { const f = overrides[id] ?? itemPhotos[id]; if (!f || !fs.existsSync(path.join(itemsDir, f))) { problems.push(id + ': no picture'); return ''; } return imageHost + 'src/assets/products/loto/items/' + f; };
 const withFamily = (concept, fam, language) => fam.en === 'Standard' ? concept[language] : `${concept[language]}, ${fam[language]}`;
 
 const products = source.products.map(item => {

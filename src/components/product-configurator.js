@@ -162,8 +162,8 @@ export function createProductConfigurator(families, taxonomy, catalogue, mapping
       const stateKey = selected + ':' + field;
       if (!stepStates.has(stateKey)) stepStates.set(stateKey, {});
       const contents = createConfiguratorStep({ uiState: stepStates.get(stateKey), ...step, number: index + firstStep, title: t(labels[field]),
-        // Picture cards only when the pictures tell the choices apart; one shared photo becomes a text list.
-        visual: ['config_concept', 'product_family_id'].includes(field) && new Set(branchFamilies.map(family => family.image_url)).size > 1,
+        // Designs always show a thumbnail. Products show picture cards only when the pictures tell them apart.
+        visual: field === 'product_family_id' || (field === 'config_concept' && new Set(branchFamilies.map(family => family.image_url)).size > 1),
         options: step.options.map(option => describeOption(field, option, { mapping, families: branchFamilies, catalogue })), onSelect: select });
       slot.root.dataset.state = contents.dataset.state;
       slot.updateSelection = contents.updateSelection;
