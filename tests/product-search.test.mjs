@@ -11,9 +11,9 @@ const redPadlocks = products.filter(product => product.product_family_id === 'pa
 const flatten = groups => groups.flatMap(group => group.products);
 
 test('exact SKU search returns the real product with punctuation and case variations', () => {
-  const product = catalogue.getById('HM-153452');
+  const product = catalogue.getById('LOTO-PAD-014');
   assert.ok(product);
-  for (const query of ['HM-153452', 'hm 153452', 'hm153452']) {
+  for (const query of ['LOTO-PAD-014', 'loto pad 014', 'lotopad014']) {
     assert.deepEqual(catalogue.search(query), [product]);
     assert.strictEqual(catalogue.search(query)[0], product);
   }
@@ -32,7 +32,7 @@ test('partial SKU search returns matching real references', () => {
 test('English name search supports partial, case-insensitive words', () => {
   const matches = catalogue.search('NYLON steel RED');
   assert.ok(matches.length > 0);
-  assert.ok(matches.some(product => product.id === 'HM-153452'));
+  assert.ok(matches.some(product => product.id === 'LOTO-PAD-014'));
   for (const product of matches) {
     const name = normalizeText(product.display_name_en);
     assert.ok(['nylon', 'steel', 'red'].every(word => name.includes(word)));
@@ -40,7 +40,7 @@ test('English name search supports partial, case-insensitive words', () => {
 });
 
 test('Vietnamese search handles accents and Vietnamese D consistently', () => {
-  const product = catalogue.getById('HM-153452');
+  const product = catalogue.getById('LOTO-PAD-014');
   const accented = catalogue.search(product.display_name_vi);
   const unaccented = catalogue.search(normalizeText(product.display_name_vi));
   assert.ok(accented.includes(product));

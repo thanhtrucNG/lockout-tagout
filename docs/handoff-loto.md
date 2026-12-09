@@ -121,3 +121,7 @@ Build order in `../lockout-tagout-catalogue`: 1b, 1c, 1d (Globalite site, saved 
 ## Our own drawings
 - `scripts/loto/drawings/*.svg` are original drawings; `render.mjs <folder>` makes 500 x 500 JPGs. `data-source/photo-overrides.json` ({productId: file}) picks them over the automatic photo.
 - First one: red push-button cover for LOTO-SGA-003 to 006 (the clear-cover photo was misleading for "Red cover").
+
+## Catalogue v29 (9 Dec 2026)
+- Rebuilt with the new product pictures: 61 pages, 1005 rows, both languages pass the checks. PDFs are about 24 MB each (v28: 15 MB).
+- Search tests updated to current product codes; 10 of 10 pass.
