@@ -110,3 +110,7 @@ Build order in `../lockout-tagout-catalogue`: 1b, 1c, 1d (Globalite site, saved 
 - Git keeps them in the repository (skip-worktree), so committing does not delete them from GitHub.
 - New or changed pictures: `node scripts/pictures.mjs back`, commit and push, then `node scripts/pictures.mjs out`.
 - A fresh clone has all pictures; run `out` there to move them again.
+
+## Cleanup
+- Unused code, one-off scripts, old docs, tmp/ and 467 unused product pictures were moved to ../lockout-tagout-removed (not deleted).
+- tests/product-search.test.mjs still expects old product ids (3 of 10 fail).
