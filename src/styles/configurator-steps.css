@@ -69,3 +69,10 @@
 [data-field='config_concept'] .attribute-option .option-detail { margin-top: 4px; font-size: 14px; line-height: 1.5; overflow-wrap: normal; }
 [data-field='config_concept'] .attribute-option .option-check { position: absolute; top: 16px; right: 16px; }
 @media (max-width: 767.98px) { [data-field='config_concept'] .attribute-options { grid-template-columns: 1fr; } }
+
+/* Size / option step: a thumbnail above each size (same card as the design step). */
+.size-matrix .attribute-option:has(.product-image) { flex-direction: column; justify-content: flex-start; align-items: center; gap: var(--space-2); padding: var(--space-3); text-align: center; }
+.size-matrix .product-image { width: 76px; height: 76px; flex-shrink: 0; }
+.size-matrix .attribute-option:has(.product-image) .option-label { flex: 1; display: flex; align-items: center; justify-content: center; }
+.size-matrix .attribute-option:has(.product-image) .option-check { position: absolute; top: 5px; right: 7px; width: auto; }
+.size-matrix .attribute-option:has(.product-image):not([aria-pressed='true']) .option-check { visibility: hidden; }

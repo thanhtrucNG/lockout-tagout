@@ -125,7 +125,7 @@ export function createProductConfigurator(families, taxonomy, catalogue, mapping
       slot.root.hidden = index < 0;
       if (index < 0) { slot.signature = null; slot.root.querySelectorAll('[aria-pressed]').forEach(el => el.setAttribute('aria-pressed', 'false')); continue; } // Omit only a now-known unnecessary Design route.
       const step = route[index];
-      if (field === 'dimensions_display') sizeMatrix.update(step);
+      if (field === 'dimensions_display') sizeMatrix.update(step, state.candidateFamilies.flatMap(family => family.sku_ids.map(id => catalogue.getById(id))));
       slot.root.querySelector('.step-number').textContent = String(index + firstStep);
       slot.root.disabled = Boolean(step.locked);
       slot.root.setAttribute('aria-disabled', String(Boolean(step.locked)));

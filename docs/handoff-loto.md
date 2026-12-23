@@ -125,3 +125,6 @@ Build order in `../lockout-tagout-catalogue`: 1b, 1c, 1d (Globalite site, saved 
 ## Catalogue v29 (9 Dec 2026)
 - Rebuilt with the new product pictures: 61 pages, 1005 rows, both languages pass the checks. PDFs are about 24 MB each (v28: 15 MB).
 - Search tests updated to current product codes; 10 of 10 pass.
+
+## Size step thumbnails
+- Each size card shows the picture of its first product (`size-matrix.js`). Sizes of one design usually share one photo.
